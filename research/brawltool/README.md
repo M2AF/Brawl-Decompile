@@ -4,6 +4,7 @@ These are local helpers for the RSBE01_01 matching decomp. They do the build, ch
 sessions only need to handle the actual matching.
 
 - **Window:** double-click `research/BrawlTool.bat`.
+- **Status dashboard:** double-click `Brawl Status.bat` in the project root. It opens the local dashboard with a **Refresh status** button. You can pin a shortcut to the launcher on your desktop.
 - **Command line:** `research/brawltool-cli.bat <command> ...`, or `python -m brawltool <command>` run from `research/`.
 
 | Button / command | What it does | Changes files? |
@@ -13,7 +14,7 @@ sessions only need to handle the actual matching.
 | Clean rebuild / `build --clean` | same, after clearing the compiled-source cache (use after adding or shadowing headers) | build output only |
 | Open ObjDiff (window only) | launches ObjDiff for the active Brawl checkout; opens the official releases page if it is not installed | no |
 | Independent check / `check` | `verify_manifest --orig --dtk`, the verifier tests, and the original `main.dol` hash | no |
-| Status page / `status` | regenerates `research/status/brawl_status.html` and opens it | the page |
+| Status page / `status` | regenerates `research/status/brawl_status.html` and opens the local refreshable viewer | the page |
 | Rank candidates / `rank` | smallest remaining extracted text chunks (`--exclude`, `--min`, `--top`) | no |
 | New split… / `split` | adds a `splits.txt` entry, an `Object(NonMatching, ...)` and an optional `force_active` entry for a new TU | config + empty source stub |
 | m2c draft / `draft` | m2c's PowerPC C draft of a split unit, saved privately in `research/evidence/nonmatching/tool_drafts/<checkout>/` (machine output, not source) | draft file |
@@ -28,6 +29,7 @@ sessions only need to handle the actual matching.
 | Clean up worktree / `cleanup` | removes an integrated Codex worktree after safety checks (clean, integrated, no links, originals unchanged); keeps the branch | deletes that worktree |
 
 Notes:
+- The status viewer listens only on `127.0.0.1:8767`, serves only the status page and accepts only its own refresh requests. Refresh runs the existing `status --no-open` operation: it reads the latest build report, without starting a build. Reopening the launcher reuses the viewer. A directly opened HTML file explains how to enable refresh. Viewer startup errors are in `research/status/viewer.log`.
 - `promote` and `integrate` append entries to the agent-handoff journal (`research/HANDOFF_LOG.md`) as agent `tool`.
 - After a promotion, still add the `docs/RSBE01_01.md` entry (techniques and UB review). Commit messages from the tool
   carry no AI attribution.
@@ -55,6 +57,17 @@ including CRLF line endings, are restored on success or failure. Function
 scores remain diagnostics; full-REL review is the gate.
 
 ## Isolated worktrees (Codex parallel work)
+
+Multiple agents can now hold disjoint resource leases. Run the installed
+agent-handoff `status`, then `lease-claim AGENT ID TASK --repo <worktree>
+--resource fighter/ft_name`. The checkout is reserved automatically; same fighter
+or shared resource conflicts are rejected across worktrees. Scoped log/release
+leave the main board unchanged. Declare additional shared-header resources when
+needed. Maintain one private status file per agent/task.
+
+Integration requires all parallel leases released plus a live exclusive main
+lease (`handoff.py claim AGENT "integration ..."`). BrawlTool `integrate` checks
+`leases --require-integration`; retain that main lease through re-verification.
 
 Use **--repo before the command**; it applies to configure, Ninja, objects,
 config files and Git operations. The checkout root and current branch print

@@ -1,0 +1,40 @@
+{
+  "files": {
+    "codex": {
+      "SKILL.md": "ceedb2f534e5a6429c8a95f3048401937018a4a4126a609f2b8870f184f96454",
+      "references/protocol.md": "232024455ea15f4cb89ab2881ed3f96922823cdaaa7a90b3291b29d68c964b7c",
+      "scripts/handoff.py": "30840e09be4e135fb73ac8fa35263128de7f27422787a8dcc5f1e4c3a769db8b",
+      "scripts/scoped_leases.py": "296b4216f919c18651156157f2a75df55ca34a5d020529e6a7e97433bdeaedf3",
+      "scripts/test_scoped_leases.py": "5a5abe1fe8b437387567dc7d88d24bf4d2d828e081b8f98095bfb17fca103419"
+    },
+    "claude": {
+      "SKILL.md": "ceedb2f534e5a6429c8a95f3048401937018a4a4126a609f2b8870f184f96454",
+      "references/protocol.md": "232024455ea15f4cb89ab2881ed3f96922823cdaaa7a90b3291b29d68c964b7c",
+      "scripts/handoff.py": "30840e09be4e135fb73ac8fa35263128de7f27422787a8dcc5f1e4c3a769db8b",
+      "scripts/scoped_leases.py": "296b4216f919c18651156157f2a75df55ca34a5d020529e6a7e97433bdeaedf3",
+      "scripts/test_scoped_leases.py": "5a5abe1fe8b437387567dc7d88d24bf4d2d828e081b8f98095bfb17fca103419"
+    }
+  },
+  "tests": {
+    "codex": {
+      "exit_code": 0,
+      "output": "### 2026-10-07T00:49-03:00 \u00b7 worker2 \u00b7 claim \u00b7 abc123 (test) clean\n.............handoff: refused: Conflicts with worker2 (worker2): [('fighter/ft_purin', 'fighter/ft_purin')]\n...\n----------------------------------------------------------------------\nRan 16 tests in 1.613s\n\nOK\n"
+    },
+    "claude": {
+      "exit_code": 0,
+      "output": "### 2026-10-07T00:49-03:00 \u00b7 worker1 \u00b7 claim \u00b7 abc123 (test) clean\n.............handoff: refused: Conflicts with worker1 (worker1): [('fighter/ft_purin', 'fighter/ft_purin')]\n...\n----------------------------------------------------------------------\nRan 16 tests in 1.616s\n\nOK\n"
+    }
+  },
+  "skill_validation": {
+    "codex": {
+      "exit_code": 0,
+      "output": "Skill is valid!\n"
+    },
+    "claude": {
+      "exit_code": 0,
+      "output": "Skill is valid!\n"
+    }
+  },
+  "byte_identical": true,
+  "passed": true
+}

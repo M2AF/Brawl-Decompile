@@ -1,0 +1,16 @@
+Checkout: C:\Users\balla\Documents\Brawl Decompile\brawl-codex13 (codex/yoshi)
+DIFF execStatus__36ftYoshiStatusUniqProcessSpecialAirLwFP16soModuleAccesser execStatus__36ftYoshiStatusUniqProcessSpecialAirLwFP16soModuleAccesser 65 65
+    --- target
+    +++ candidate
+    @@ -12,5 +12,5 @@
+     li      r5,0
+     lwz     r12,8(r3)
+    -lwz     r12,128(r12)
+    +lwz     r12,84(r12)
+     mtctr   r12
+     bctrl
+Candidate-only functions (often unreferenced weak inlines the linker strips): checkTransitionPrecede__19soStatusUniqProcessFP16soModuleAccesserPi, leaveStop__19soStatusUniqProcessFP16soModuleAccesserib, onChangeLr__19soStatusUniqProcessFP16soModuleAccesserff, checkAttack__19soStatusUniqProcessFP16soModuleAccesserPvf, checkDamage__19soStatusUniqProcessFP16soModuleAccesserPv, execFixCamera__19soStatusUniqProcessFP16soModuleAccesser, execFixPos__19soStatusUniqProcessFP16soModuleAccesser, execFixPosCounter__19soStatusUniqProcessFP16soModuleAccesser, execMapCorrection__19soStatusUniqProcessFP16soModuleAccesser, execStop__19soStatusUniqProcessFP16soModuleAccesser, exitStatus__19soStatusUniqProcessFP16soModuleAccesseri, initStatus__19soStatusUniqProcessFP16soModuleAccesser, __dt__19soStatusUniqProcessFv, execStatus__19soStatusUniqProcessFP16soModuleAccesser
+DIFF section .rodata: target 8 bytes, candidate 4 bytes
+DIFF section .data: target 128 bytes, candidate 400 bytes
+SAME section .ctors: target 4 bytes, candidate 4 bytes
+Instruction diagnostics: 3/4. Section contents differ. Branches/relocations are normalized; BSS size is not covered. This is not byte-match acceptance. Final word is always the full-REL probe.

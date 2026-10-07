@@ -1,0 +1,122 @@
+[
+  {
+    "runtime": "codex",
+    "skill": "wii-decompile",
+    "file": "SKILL.md",
+    "sha256": "1eef282a8639a364799d6b5897d38b1b6e8b410afed31fa39d78ba719b5a75e0"
+  },
+  {
+    "runtime": "codex",
+    "skill": "wii-decompile",
+    "file": "references\\brawl.md",
+    "sha256": "77dc2db0eb96f2d9b00ae6f4b12930b043acac44fc5434c0f7c6e3d1a3196bd0"
+  },
+  {
+    "runtime": "codex",
+    "skill": "wii-decompile",
+    "file": "references\\m2af-workbench.md",
+    "sha256": "51bed13b5e12235f50e01e01ac599b4e3db4fa0d7da10fff39dd883d2bb9d8d9"
+  },
+  {
+    "runtime": "codex",
+    "skill": "wii-decompile",
+    "file": "references\\toolchain.md",
+    "sha256": "77d280913438324ac2d6409a3fb7c0c7f1e38ef7fc11975687d75cdc0c917eef"
+  },
+  {
+    "runtime": "codex",
+    "skill": "wii-dol-rel-analyze",
+    "file": "SKILL.md",
+    "sha256": "ae32347ed2031a58ff0b47cbace9784da06d59efa6e004fbbc84253b35d7c01f"
+  },
+  {
+    "runtime": "codex",
+    "skill": "wii-dol-rel-analyze",
+    "file": "references\\address-workflow.md",
+    "sha256": "1ba0ed1f876832922e6a5b247ce385263dc31255e303a93aef194c6f1fcc7d37"
+  },
+  {
+    "runtime": "codex",
+    "skill": "wii-cpp-layout-recover",
+    "file": "SKILL.md",
+    "sha256": "d0268d28f53f0f833f4eeef0733a0b9128fbd13d05331e08dcb9568ad9a9c8c6"
+  },
+  {
+    "runtime": "codex",
+    "skill": "wii-cpp-layout-recover",
+    "file": "references\\layout-patterns.md",
+    "sha256": "9bd4ca6d02295bd66718da0942466d76922c2defcd4c1eee3d8e5e6a4a1fb864"
+  },
+  {
+    "runtime": "codex",
+    "skill": "wii-codewarrior-match",
+    "file": "SKILL.md",
+    "sha256": "f31cc34e763a2a6211e30c7a459a87a374998f628ca59cfa5945658b380dacd5"
+  },
+  {
+    "runtime": "codex",
+    "skill": "wii-codewarrior-match",
+    "file": "references\\mismatch-diagnosis.md",
+    "sha256": "535be79affdf395389bd04d77c08157945eda3c53ebb698318b42d3a11f8132b"
+  },
+  {
+    "runtime": "claude",
+    "skill": "wii-decompile",
+    "file": "SKILL.md",
+    "sha256": "1eef282a8639a364799d6b5897d38b1b6e8b410afed31fa39d78ba719b5a75e0"
+  },
+  {
+    "runtime": "claude",
+    "skill": "wii-decompile",
+    "file": "references\\brawl.md",
+    "sha256": "77dc2db0eb96f2d9b00ae6f4b12930b043acac44fc5434c0f7c6e3d1a3196bd0"
+  },
+  {
+    "runtime": "claude",
+    "skill": "wii-decompile",
+    "file": "references\\m2af-workbench.md",
+    "sha256": "51bed13b5e12235f50e01e01ac599b4e3db4fa0d7da10fff39dd883d2bb9d8d9"
+  },
+  {
+    "runtime": "claude",
+    "skill": "wii-decompile",
+    "file": "references\\toolchain.md",
+    "sha256": "77d280913438324ac2d6409a3fb7c0c7f1e38ef7fc11975687d75cdc0c917eef"
+  },
+  {
+    "runtime": "claude",
+    "skill": "wii-dol-rel-analyze",
+    "file": "SKILL.md",
+    "sha256": "ae32347ed2031a58ff0b47cbace9784da06d59efa6e004fbbc84253b35d7c01f"
+  },
+  {
+    "runtime": "claude",
+    "skill": "wii-dol-rel-analyze",
+    "file": "references\\address-workflow.md",
+    "sha256": "1ba0ed1f876832922e6a5b247ce385263dc31255e303a93aef194c6f1fcc7d37"
+  },
+  {
+    "runtime": "claude",
+    "skill": "wii-cpp-layout-recover",
+    "file": "SKILL.md",
+    "sha256": "d0268d28f53f0f833f4eeef0733a0b9128fbd13d05331e08dcb9568ad9a9c8c6"
+  },
+  {
+    "runtime": "claude",
+    "skill": "wii-cpp-layout-recover",
+    "file": "references\\layout-patterns.md",
+    "sha256": "9bd4ca6d02295bd66718da0942466d76922c2defcd4c1eee3d8e5e6a4a1fb864"
+  },
+  {
+    "runtime": "claude",
+    "skill": "wii-codewarrior-match",
+    "file": "SKILL.md",
+    "sha256": "f31cc34e763a2a6211e30c7a459a87a374998f628ca59cfa5945658b380dacd5"
+  },
+  {
+    "runtime": "claude",
+    "skill": "wii-codewarrior-match",
+    "file": "references\\mismatch-diagnosis.md",
+    "sha256": "535be79affdf395389bd04d77c08157945eda3c53ebb698318b42d3a11f8132b"
+  }
+]

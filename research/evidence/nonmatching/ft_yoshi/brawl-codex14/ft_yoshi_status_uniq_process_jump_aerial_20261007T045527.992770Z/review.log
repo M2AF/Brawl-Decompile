@@ -1,0 +1,21 @@
+{
+  "checkout": "C:\\Users\\balla\\Documents\\Brawl Decompile\\brawl-codex14",
+  "head": "50f419aed949dadd40ca2021f24b735fd1de9846",
+  "branch": "codex/three-fighters",
+  "unit": "mo_fighter/ft_yoshi/ft_yoshi_status_uniq_process_jump_aerial"
+}
+SAME execStatus__34ftYoshiStatusUniqProcessJumpAerialFP16soModuleAccesser execStatus__34ftYoshiStatusUniqProcessJumpAerialFP16soModuleAccesser 79 79
+SAME exitStatus__34ftYoshiStatusUniqProcessJumpAerialFP16soModuleAccesseri exitStatus__34ftYoshiStatusUniqProcessJumpAerialFP16soModuleAccesseri 20 20
+SAME __dt__34ftYoshiStatusUniqProcessJumpAerialFv __dt__34ftYoshiStatusUniqProcessJumpAerialFv  16 16
+SAME __sinit_\ft_yoshi_status_uniq_process_jump_aerial_cpp __sinit_\ft_yoshi_status_uniq_process_jump_aerial_cpp 18 18
+SAME __ct__34ftYoshiStatusUniqProcessJumpAerialFv __ct__34ftYoshiStatusUniqProcessJumpAerialFv  4 4
+Candidate-only functions (often unreferenced weak inlines the linker strips): checkTransitionPrecede__19soStatusUniqProcessFP16soModuleAccesserPi, leaveStop__19soStatusUniqProcessFP16soModuleAccesserib, onChangeLr__19soStatusUniqProcessFP16soModuleAccesserff, checkAttack__19soStatusUniqProcessFP16soModuleAccesserPvf, checkDamage__19soStatusUniqProcessFP16soModuleAccesserPv, execFixCamera__19soStatusUniqProcessFP16soModuleAccesser, execFixPos__19soStatusUniqProcessFP16soModuleAccesser, execFixPosCounter__19soStatusUniqProcessFP16soModuleAccesser, execMapCorrection__19soStatusUniqProcessFP16soModuleAccesser, execStop__19soStatusUniqProcessFP16soModuleAccesser, initStatus__19soStatusUniqProcessFP16soModuleAccesser, __dt__19soStatusUniqProcessFv, execStatus__19soStatusUniqProcessFP16soModuleAccesser, exitStatus__19soStatusUniqProcessFP16soModuleAccesseri
+DIFF section .rodata: target 24 bytes, candidate 20 bytes
+DIFF section .data: target 120 bytes, candidate 212 bytes
+SAME section .ctors: target 4 bytes, candidate 4 bytes
+Instruction diagnostics: 5/5. Section contents differ. Branches/relocations are normalized; BSS size is not covered. This is not byte-match acceptance. Final word is always the full-REL probe.
+$ C:\Users\balla\Documents\Brawl Decompile\.venv\Scripts\python.exe C:\Users\balla\Documents\Brawl Decompile\research\claude_tools\probe_source_rel.py ft_yoshi mo_fighter/ft_yoshi/ft_yoshi_status_uniq_process_jump_aerial
+Original: 224936 6f54577cb5f33bee71040499e6a04cdf98cace88
+Source probe: 224936 6f54577cb5f33bee71040499e6a04cdf98cace88
+Full REL byte match: True
+PASS: full-REL probe for ft_yoshi (mo_fighter/ft_yoshi/ft_yoshi_status_uniq_process_jump_aerial)

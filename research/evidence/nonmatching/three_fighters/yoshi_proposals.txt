@@ -1,0 +1,112 @@
+WARN ftYoshiStatusUniqProcessGuardFunc: no RTTI/vtable found
+WARN ftYoshiStatusUniqProcessGuardOn: constructor/sinit not found; skipped
+WARN ftYoshiStatusUniqProcessGuard: constructor/sinit not found; skipped
+WARN ftYoshiStatusUniqProcessGuardDamage: constructor/sinit not found; skipped
+mo_fighter/ft_yoshi/ft_yoshi_status_uniq_process_escape_f_b.cpp:
+	.text       start:0x0000F798 end:0x0000F938
+	.ctors      start:0x00000014 end:0x00000018
+	.rodata     start:0x00000038 end:0x00000048
+	.data       start:0x00007DF8 end:0x00007E70
+	.bss        start:0x00000390 end:0x000003A0
+	# WARN first unit: confirm text start (helpers/base inlines before it?)
+	# WARN first unit: RTTI/strings precede the vtable; check what it owns before 0x7df8 (e.g. lbl_95_data_7DB8)
+	# vtable lbl_95_data_7DF8 rtti lbl_95_data_7E68 ctor fn_95_F928 sinit fn_95_F8E0 instance lbl_95_bss_39C dtor fn_95_F8A0
+
+mo_fighter/ft_yoshi/ft_yoshi_status_uniq_process_jump_aerial.cpp:
+	.text       start:0x0000F938 end:0x0000FB5C
+	.ctors      start:0x00000018 end:0x0000001C
+	.rodata     start:0x00000048 end:0x00000060
+	.data       start:0x00007E70 end:0x00007EE8
+	.bss        start:0x000003A0 end:0x000003B0
+	# vtable lbl_95_data_7E70 rtti lbl_95_data_7EE0 ctor fn_95_FB4C sinit fn_95_FB04 instance lbl_95_bss_3AC dtor fn_95_FAC4
+
+mo_fighter/ft_yoshi/ft_yoshi_status_uniq_process_catch_pull.cpp:
+	.text       start:0x0000FB5C end:0x0000FDD8
+	.ctors      start:0x0000001C end:0x00000020
+	.rodata     start:0x00000060 end:0x00000068
+	.data       start:0x00007EE8 end:0x00007FA0
+	.bss        start:0x000003B0 end:0x000003C0
+	# WARN data 0x7fa0-0x8114 (before the next vtable) is assigned to the next unit
+	# vtable lbl_95_data_7EE8 rtti lbl_95_data_7F60 ctor fn_95_FDC8 sinit fn_95_FD80 instance lbl_95_bss_3BC dtor fn_95_FD40
+
+mo_fighter/ft_yoshi/ft_yoshi_status_uniq_process_special_s_start.cpp:
+	.text       start:0x0000FDD8 end:0x0001101C
+	.ctors      start:0x00000020 end:0x00000024
+	.rodata     start:0x00000068 end:0x00000098
+	.data       start:0x00007FA0 end:0x00008190
+	.bss        start:0x000003C0 end:0x000003D0
+	# WARN data 0x8190-0x81e0 is used only by the next unit; assigned to it
+	# vtable lbl_95_data_8114 rtti lbl_95_data_8188 ctor fn_95_1100C sinit fn_95_10FC4 instance lbl_95_bss_3CC dtor fn_95_10F84
+
+mo_fighter/ft_yoshi/ft_yoshi_status_uniq_process_special_s_loop.cpp:
+	.text       start:0x0001101C end:0x00011CA4
+	.ctors      start:0x00000024 end:0x00000028
+	.rodata     start:0x00000098 end:0x000000B0
+	.data       start:0x00008190 end:0x00008260
+	.bss        start:0x000003D0 end:0x000003E0
+	# vtable lbl_95_data_81E0 rtti lbl_95_data_8254 ctor fn_95_11C94 sinit fn_95_11C4C instance lbl_95_bss_3DC dtor fn_95_11C0C
+
+mo_fighter/ft_yoshi/ft_yoshi_status_uniq_process_special_s_end.cpp:
+	.text       start:0x00011CA4 end:0x000121EC
+	.ctors      start:0x00000028 end:0x0000002C
+	.rodata     start:0x000000B0 end:0x000000B8
+	.data       start:0x00008260 end:0x000082D8
+	.bss        start:0x000003E0 end:0x000003F0
+	# vtable lbl_95_data_8260 rtti lbl_95_data_82D0 ctor fn_95_121DC sinit fn_95_12194 instance lbl_95_bss_3EC dtor fn_95_12154
+
+mo_fighter/ft_yoshi/ft_yoshi_status_uniq_process_special_s_turn.cpp:
+	.text       start:0x000121EC end:0x00012D80
+	.ctors      start:0x0000002C end:0x00000030
+	.rodata     start:0x000000B8 end:0x000000E0
+	.data       start:0x000082D8 end:0x00008358
+	.bss        start:0x000003F0 end:0x00000400
+	# vtable lbl_95_data_82D8 rtti lbl_95_data_834C ctor fn_95_12D70 sinit fn_95_12D28 instance lbl_95_bss_3FC dtor fn_95_12CE8
+
+mo_fighter/ft_yoshi/ft_yoshi_status_uniq_process_special_air_s_jump.cpp:
+	.text       start:0x00012D80 end:0x000135D4
+	.ctors      start:0x00000030 end:0x00000034
+	.rodata     start:0x000000E0 end:0x000000F8
+	.data       start:0x00008358 end:0x000083D8
+	.bss        start:0x00000400 end:0x00000410
+	# vtable lbl_95_data_8358 rtti lbl_95_data_83CC ctor fn_95_135C4 sinit fn_95_1357C instance lbl_95_bss_40C dtor fn_95_1353C
+
+mo_fighter/ft_yoshi/ft_yoshi_status_uniq_process_special_hi.cpp:
+	.text       start:0x000135D4 end:0x000138BC
+	.ctors      start:0x00000034 end:0x00000038
+	.rodata     start:0x000000F8 end:0x00000108
+	.data       start:0x000083D8 end:0x00008450
+	.bss        start:0x00000410 end:0x00000420
+	# vtable lbl_95_data_83D8 rtti lbl_95_data_8448 ctor fn_95_138AC sinit fn_95_13864 instance lbl_95_bss_41C dtor fn_95_13824
+
+mo_fighter/ft_yoshi/ft_yoshi_status_uniq_process_special_lw.cpp:
+	.text       start:0x000138BC end:0x000139DC
+	.ctors      start:0x00000038 end:0x0000003C
+	.data       start:0x00008450 end:0x000084C8
+	.bss        start:0x00000420 end:0x00000430
+	# vtable __vt__33ftYoshiStatusUniqProcessSpecialLw rtti __RTTI__33ftYoshiStatusUniqProcessSpecialLw ctor __ct__33ftYoshiStatusUniqProcessSpecialLwFv sinit "__sinit_\ft_yoshi_status_uniq_process_special_lw_cpp" instance g_ftYoshiStatusUniqProcessSpecialLw dtor __dt__33ftYoshiStatusUniqProcessSpecialLwFv
+
+mo_fighter/ft_yoshi/ft_yoshi_status_uniq_process_special_air_lw.cpp:
+	.text       start:0x000139DC end:0x00013B78
+	.ctors      start:0x0000003C end:0x00000040
+	.rodata     start:0x00000108 end:0x00000110
+	.data       start:0x000084C8 end:0x00008548
+	.bss        start:0x00000430 end:0x00000440
+	# vtable __vt__36ftYoshiStatusUniqProcessSpecialAirLw rtti __RTTI__36ftYoshiStatusUniqProcessSpecialAirLw ctor __ct__36ftYoshiStatusUniqProcessSpecialAirLwFv sinit "__sinit_\ft_yoshi_status_uniq_process_special_air_lw_cpp" instance g_ftYoshiStatusUniqProcessSpecialAirLw dtor __dt__36ftYoshiStatusUniqProcessSpecialAirLwFv
+
+mo_fighter/ft_yoshi/ft_yoshi_status_uniq_process_final_common.cpp:
+	.text       start:0x00013B78 end:0x00014378
+	.ctors      start:0x00000040 end:0x00000044
+	.rodata     start:0x00000110 end:0x00000118
+	.data       start:0x00008548 end:0x000085C0
+	.bss        start:0x00000440 end:0x00000450
+	# vtable lbl_95_data_8548 rtti lbl_95_data_85B8 ctor fn_95_14368 sinit fn_95_14320 instance lbl_95_bss_44C dtor fn_95_142E0
+
+mo_fighter/ft_yoshi/ft_yoshi_status_uniq_process_final_start.cpp:
+	.text       start:0x00014378 end:0x000144B8
+	.ctors      start:0x00000044 end:0x00000048
+	.rodata     start:0x00000118 end:0x00000120
+	.data       start:0x000085C0 end:0x00008640
+	.bss        start:0x00000450 end:0x00000460
+	# WARN last unit: data end = end of trailing RTTI groups; check what follows
+	# vtable lbl_95_data_85C0 rtti lbl_95_data_8638 ctor fn_95_144A8 sinit fn_95_14460 instance lbl_95_bss_45C dtor fn_95_14420
+

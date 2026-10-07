@@ -1,10 +1,10 @@
 # Claude handoff: Brawl RSBE01_01
 
-**Latest direction:** new small TUs first, then reassess one bounded permuter experiment after three further complete TU matches. The user has reported completion of the controller TU and baseline verification; do not restart completed tasks solely because this initial queue precedes those results. See [FUTURE_PORT_ROADMAP.md](FUTURE_PORT_ROADMAP.md) for the desktop/browser, expanded-lobby and custom-character goals. Those are future architecture requirements, not an instruction to interrupt matching work for a new backend.
+**Latest direction (October 6):** execute [CLAUDE_NEXT_TASK.md](CLAUDE_NEXT_TASK.md), using [STRATEGY_UPDATE_2026-10-06.md](STRATEGY_UPDATE_2026-10-06.md). First perform a bounded local analysis-tooling pass, then take ONE small Fox or Wolf status TU. Read PROJECT_STATE and live HANDOFF before claiming work. Matching gates, private evidence and local-only commits remain unchanged. The desktop/browser goals in [FUTURE_PORT_ROADMAP.md](FUTURE_PORT_ROADMAP.md) remain future work.
 
-This is the initial handoff. The user subsequently authorized Codex to implement directly. Read `CODEX_RESUME.md` for current source progress and verification; `IMPLEMENTATION_SPEC.md` remains the architectural baseline. Authorization covers local implementation, not publication or uploading originals.
+The remainder is the **historical September 30 initial handoff**, including starting facts and tasks already completed. Do not restart extraction, compiler setup or revision-1 support from this queue. PROJECT_STATE supersedes the older CODEX_RESUME checkpoint; IMPLEMENTATION_SPEC remains the architectural baseline. Authorization covers local implementation, not publication or uploading originals.
 
-## Starting facts
+## Historical starting facts (September 30)
 
 - Local disc images: USA revision 1 (`RSBE01_01`).
 - Main DOL SHA-1: `2a78a0b3f375bfc85c7e42e20bc8551d1492d5d8`.

@@ -1,8 +1,51 @@
-# PROJECT_STATE — read this first (updated 2026-10-03)
+# PROJECT_STATE — read this first (updated 2026-10-06; game verification 2026-10-06)
 
 Single pickup document for a fresh Claude or Codex session. Details live in the docs indexed at the bottom.
 
-Latest checkpoint: main `rsbe01_01-support` is clean at **e7def40**. User authorized Codex takeover/local integration while Claude is out of credits. Link's eight worktree commits are integrated: **five source-linked TUs** (SpecialRSlash, Wait, SpecialBoomerang, SpecialBomb, combined Final/FinalDash/FinalCombo), and SpecialRSlashEnd parked NonMatching4/5. Clean-source main build127/127, independent verifier/tests/original comparison PASS; all five accepted whole-REL substitutions and Rest Area regression PASS. **583/4403 object instances source-linked** (DOL67/1722, REL516/2681). Link generator's overlapping finals were manually grouped under one initializer; both revisions have matching split/symbol scaffolding, but only rev1 source linkage is asserted. Previous fighters2 and MK work is already integrated; MK FinalHitWait remains parked11/12. No pushes/original edits. Retained clean worktree brawl-codex10/codex-link at4f193b8 is fully integrated; do not replay its commits. Exact commit map, evidence and pickup: codex_parallel/LINK_STATUS.md. BrawlTool missing-function score/exact source-byte restoration fix committed locally in the separate root workbench at709766f,41 tests PASS. Always read live HANDOFF before taking a lease.
+**Current strategy:** [STRATEGY_UPDATE_2026-10-06.md](STRATEGY_UPDATE_2026-10-06.md). Claude executed [CLAUDE_NEXT_TASK.md](CLAUDE_NEXT_TASK.md) on 2026-10-06, with two corrections:
+
+- **Read-only analysis helper (implemented):** `research/brawltool/analysis.py`, run as `python -m brawltool.analysis`. It is committed in the root workbench at `5b7dcd8` with 20 synthetic tests. Its summaries are `codex_parallel/RECOGNITION_STATUS.md` and `codex_parallel/HARDWARE_DEPENDENCIES.md`.
+- **Fox/Wolf have no separate status TU.** Their only status class (the reflector) is inline members of each module's main fighter TU; see `codex_parallel/NEXT_FIGHTER_STATUS.md`. Boundary research for that TU is a future task.
+- **Replacement unit (user's choice):** the smallest well-formed status TU from another fighter.
+
+Latest checkpoint: main `rsbe01_01-support` is clean at **9ae8a81**. Changes since e7def40:
+
+- Codex three-fighter batch integrated (R.O.B. x2, Jigglypuff special_hi, Yoshi x3) with clean 127/127, independent check and full-REL probes.
+- Old integrated Codex worktrees/branches removed; only `main`, `port/upstream-prs` and `rsbe01_01-support` remain.
+
+- Claude three-fighter batch: 14 more source-linked status TUs (Wario 3, Donkey Kong 8, Game & Watch 3) and 2 parked NonMatching. See codex_parallel/NEXT_FIGHTER_STATUS.md.
+
+- `ft_donkey_status_uniq_process_final_end` was matched. Full-REL probe byte-identical; clean 127/127; independent check; post-promotion probe.
+- Codex Captain SpecialHiCling (`8536a54`) and Yoshi special_air_lw (`4e6dd99`) are integrated and re-verified (clean 127/127, independent check, full-REL probes).
+
+- `ft_gamewatch_status_uniq_process_special_hi_fall` was matched. Full-REL probe byte-identical; clean 127/127; independent check; post-promotion probe.
+
+- `ft_dedede_status_uniq_process_special_super_jump_landing` was matched. Full-REL probe byte-identical; clean 127/127; independent check; post-promotion probe.
+- Codex's Toon Link Wait (`eacc584`) was integrated as `0d65ae3`. Clean build 127/127, independent check, full-REL probe.
+
+- `ft_wario_status_uniq_process_special_s_wheelie` was matched (only its split was added). It adds the SpecialSCommon base header. Full-REL probe byte-identical; clean-cache 127/127; independent check; post-promotion probe.
+
+- `ft_donkey_status_uniq_process_shoulder_start` was matched (only its split was added). It adds the ShoulderCommon base header and capture-module slot 0x68 and accessor. Full-REL probe byte-identical; clean-cache 127/127; independent check; post-promotion probe.
+
+- `ft_yoshi_status_uniq_process_special_lw` was matched (only its split was added). Full-REL probe byte-identical; clean 127/127; independent check; post-promotion probe.
+
+- `ft_gamewatch_status_uniq_process_special_lw_catch` was matched (only its split was added). Full-REL probe byte-identical; clean 127/127; independent check; post-promotion probe.
+
+- `ft_donkey_status_uniq_process_catch_wait` was matched (only its split was added). It also adds `include/ft/ft_status_uniq_process_catch.h`, with the common CatchPull/CatchWait classes named from sora_melee vtables. Full-REL probe byte-identical; clean-cache 127/127; independent check; post-promotion probe.
+
+- `ft_diddy_status_uniq_process_special_monkey_flip_stick` was matched (only its split was added). Full-REL probe byte-identical; clean 127/127; independent check; post-promotion probe. A fresh baseline at abd5824 passed before it.
+- Hardware report correction (root `0d6d137`): MMIO hits are heuristic candidates, and newest-file dedupe is a freshness heuristic.
+
+- `ft_purin_status_uniq_process_special_lw` was matched. Full-REL probe byte-identical; clean 127/127; independent check; post-promotion probe.
+- Purin's other three status units are split NonMatching in both revisions.
+- The fresh October 6 baseline before any change was a clean build plus independent check, 127/127.
+- The generator now clamps a last unit's rodata to the section end.
+
+Earlier state is unchanged:
+
+- Link: five source-linked TUs; SpecialRSlashEnd parked at 4/5 functions.
+- MK FinalHitWait parked at 11/12.
+- Nothing pushed; originals untouched. Exact pickup is in HANDOFF.md.
 
 ## Goal
 1. **Now:** a verified matching rebuild of the user's Super Smash Bros. Brawl **USA rev 1 (RSBE01_01)**, decompiling small translation units (TUs) one at a time on top of the upstream doldecomp/brawl project.
@@ -12,7 +55,7 @@ Never call fallback-object rebuilds a "completed decompilation". Originals stay 
 
 ## Repo, branch, build
 - Repo: `C:\Users\balla\Documents\Brawl Decompile\brawl` (fork of doldecomp/brawl, dtk-template).
-- Branch: `rsbe01_01-support`, HEAD `e7def40`, clean. **Local commits only, never push.**
+- Branch: `rsbe01_01-support`, HEAD `9ae8a81`, clean. **Local commits only, never push.**
 - `research/` is NOT in the repo (private notes, tools, evidence; contains target asm).
 - Originals: `brawl/orig/RSBE01_01` (git-ignored). Frozen hashes: `config/RSBE01_01/binary-manifest.json`, `build.sha1`.
 - Build and verify (Windows; ninja is in the venv):
@@ -89,23 +132,25 @@ Other commits: f513af3 (rev1 support + strict verifier), 36ec973 (Codex: Battlef
 - Evidence: `research/evidence/nonmatching/` (per-unit diffs, permuter records).
 
 ## Current state and next step
-- Current main e7def40 clean; Link task accepted/parked and integrated as above. Lease released after final checkpoint; confirm live HANDOFF before resuming.
+- Main inspected clean at e7def40 on October 6; Link task accepted/parked and integrated as above. Last full game verification is October 3. Confirm live HANDOFF before resuming.
 - Five Link TUs source-linked; SlashEnd remains NonMatching4/5 (multiply operand order) after18 bounded variants. No permuter/flag sweeps. MK FinalHitWait optional entry-load near-miss remains parked.
 - No background build/permuter remains. Do not replay integrated worktree commits. Read codex_parallel/LINK_STATUS.md for exact main/worktree commit map and private evidence paths.
-- Next handed-over fallback candidates were Fox/Wolf, whose reflector vtables need manually reviewed splits; no Fox/Wolf code was started in this task. Check live claims before choosing another fighter.
+- Next: follow CLAUDE_NEXT_TASK.md. After the bounded recognition/hardware-inventory pass, rank Fox/Wolf status TUs against fresh config and choose ONE smallest clean, unclaimed unit. Their reflector vtables need manually reviewed splits; no Fox/Wolf code or new analysis helper was implemented by this documentation update. Check live claims and open upstream PRs before choosing.
 - Shared search-data header retains Ike names and adds MWCC-specific unsigned bitfield union views; new catch/capture headers are partial virtual interfaces. All affected linked source objects rebuilt cleanly and retain127/127. Full layout/UB review in docs/RSBE01_01.md.
 - BrawlTool variants now reject a missing -f name rather than reporting0 differences, and restore exact original source bytes including CRLF. Tests41/41 and live missing/known-function smoke checks PASS.
 - stMadeinStaticPair lives in include/st/st_madein_static_pair.h; reuse it. Stage::getZoneLightSetIndex takes Vec3f*. Earlier state inventories below/above are explicitly historical; use live config for candidate ranking.
 - HANDOFF_LOG.md is append-only via agent-handoff; keep PROJECT_STATE and per-task status synchronized.
 
 ## Document index
+- [STRATEGY_UPDATE_2026-10-06.md](STRATEGY_UPDATE_2026-10-06.md): current analysis strategy, confidence/privacy rules and tool acceptance checks.
+- [CLAUDE_NEXT_TASK.md](CLAUDE_NEXT_TASK.md): ready-to-paste next task, bounded tooling pass followed by one fighter TU.
 - `research/HANDOFF_LOG.md`: **read its last entry right after this file.** Shared Claude ⇄ Codex append-only log. Add an entry after each TU, before long runs, at session end, and when credits run low.
 - `research/IMPLEMENTATION_SPEC.md`: gates and acceptance spec.
-- `research/CLAUDE_HANDOFF.md`: original task queue and authorizations.
+- `research/CLAUDE_HANDOFF.md`: historical initial task queue; current assignment is CLAUDE_NEXT_TASK.md.
 - `research/BINARY_CATALOG.md`: all 127 binaries.
 - `research/CLAUDE_STATUS.md`: detailed chronological Claude log.
 - `research/HANDOFF_LOG.md`: shared append-only progress log; read the newest entry at the bottom.
-- `research/CODEX_RESUME.md`: Codex's own pickup notes.
+- `research/CODEX_RESUME.md`: historical October 1 checkpoint; use this file and live HANDOFF for current pickup.
 - `research/FUTURE_PORT_ROADMAP.md`: ports and lobbies roadmap.
 - `research/codex_parallel/`: `CANDIDATE_QUEUE.md` (ranked next TUs), `CALLEE_NAMING.md` + `proposed_symbols.patch` + `callee_inventory.csv` (symbol proposals), `FIGHTER_LIMITS.md`.
 - `brawl/docs/RSBE01_01.md`: provenance and evidence table for every rev1 TU, including the matching techniques used.

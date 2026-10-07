@@ -9,6 +9,8 @@ import math
 import json
 import re
 import subprocess
+import os
+import tempfile
 from collections import defaultdict
 from pathlib import Path
 
@@ -281,12 +283,17 @@ ul {{ list-style:none; margin:0; padding:0; }}
 .panels code {{ color:var(--red); margin-right:8px; }}
 .panels .d {{ color:var(--muted); margin-right:8px; font-size:.8rem; }}
 footer {{ color:var(--muted); font-size:.8rem; margin-top:26px; }}
+.status-tools {{ display:flex; gap:12px; align-items:center; flex-wrap:wrap; margin-top:20px; }}
+.status-tools button {{ background:var(--card); color:var(--fg); border:1px solid var(--red); border-radius:8px; padding:8px 16px; font:inherit; cursor:pointer; }}
+.status-tools button:disabled {{ opacity:.6; cursor:wait; }}
+.status-tools span {{ color:var(--muted); font-size:.85rem; }}
 </style></head><body>
 <div class="wrap">
   <div class="top">
     <div class="logo"><img src="data:image/png;base64,{logo}" alt="Brawl Decompile"></div>
     <div class="total"><h1>Progress</h1>{ring(total_p, "lg")}</div>
   </div>
+  <div class="status-tools"><button id="refresh-status" type="button">Refresh status</button><span id="refresh-message" role="status" aria-live="polite">Update from the latest local build report.</span></div>
   <div class="bar" aria-label="Source-linked code toward 100%">
     <div class="track"><div class="fill" style="width:{min(total_p, 100):.3f}%"></div><div class="data" style="left:{min(data_p, 100):.3f}%" title="Data {fmt(data_p)}"></div></div>
     <div class="legend"><span>Source-linked code: <b>{fmt(total_p)}</b> of 100%</span><span>Data marker: {fmt(data_p)}</span><span>Target: matching rebuild of USA rev 1 (RSBE01_01)</span></div>
@@ -314,8 +321,37 @@ footer {{ color:var(--muted); font-size:.8rem; margin-top:26px; }}
   <footer>Generated {now} from build/RSBE01_01/report.json at {head}. Percentages count code linked from source only; extracted original objects do not count.</footer>
 </div>
 {TREEMAP_JS}
+<script>
+const refreshButton = document.getElementById('refresh-status');
+const refreshMessage = document.getElementById('refresh-message');
+refreshButton.addEventListener('click', async () => {{
+  const token = document.querySelector('meta[name="brawl-refresh-token"]')?.content;
+  if (!token) {{
+    refreshMessage.textContent = 'Double-click Brawl Status.bat in the project folder to enable refresh.';
+    return;
+  }}
+  refreshButton.disabled = true;
+  refreshMessage.textContent = 'Refreshing…';
+  try {{
+    const response = await fetch('/api/refresh', {{method:'POST', headers:{{'X-Brawl-Token':token}}}});
+    const result = await response.json();
+    if (!response.ok) throw new Error(result.error || 'Refresh failed');
+    window.location.reload();
+  }} catch (error) {{
+    refreshMessage.textContent = error.message || 'Viewer unavailable. Reopen Brawl Status.bat.';
+    refreshButton.disabled = false;
+  }}
+}});
+</script>
 </body></html>
 """
 OUT.parent.mkdir(parents=True, exist_ok=True)
-OUT.write_text(page, encoding="utf-8", newline="\n")
+with tempfile.NamedTemporaryFile(mode="w", encoding="utf-8", newline="\n",
+                                 dir=OUT.parent, suffix=".tmp", delete=False) as output:
+    output.write(page)
+    temporary_page = Path(output.name)
+try:
+    os.replace(temporary_page, OUT)
+finally:
+    temporary_page.unlink(missing_ok=True)
 print("wrote", OUT, f"total {fmt(total_p)}, {len(cards)} cards, {len(near)} near-misses")

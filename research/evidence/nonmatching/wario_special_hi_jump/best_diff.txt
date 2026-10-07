@@ -1,0 +1,169 @@
+Checkout: C:\Users\balla\Documents\Brawl Decompile\brawl (rsbe01_01-support)
+DIFF initStatus__37ftWarioStatusUniqProcessSpecialHiJumpFP16soModuleAccesser initStatus__37ftWarioStatusUniqProcessSpecialHiJumpFP16soModuleAccesser 125 125
+    --- target
+    +++ candidate
+    @@ -8,10 +8,10 @@
+     mr      r27,r4
+     lwz     r3,216(r4)
+    -lwz     r31,92(r3)
+    -lwz     r30,124(r3)
+    -lwz     r29,12(r3)
+    -lwz     r28,8(r4)
+    -mr      r3,r28
+    -lwz     r12,60(r28)
+    +lwz     r30,92(r3)
+    +lwz     r29,124(r3)
+    +lwz     r28,12(r3)
+    +lwz     r31,8(r4)
+    +mr      r3,r31
+    +lwz     r12,60(r31)
+     lwz     r12,168(r12)
+     mtctr   r12
+    @@ -19,5 +19,5 @@
+     cmpwi   r3,21
+     bne <addr>
+    -mr      r3,r28
+    +mr      r3,r31
+     li      r4,60
+     lis     r5,0
+    @@ -29,7 +29,7 @@
+     bl <addr>
+     bl <addr>
+    -lwz     r28,8(r3)
+    +lwz     r31,8(r3)
+     b <addr>
+    -mr      r3,r28
+    +mr      r3,r31
+     li      r4,60
+     lis     r5,0
+    @@ -41,20 +41,20 @@
+     bl <addr>
+     bl <addr>
+    -lwz     r28,8(r3)
+    -mr      r3,r30
+    +lwz     r31,8(r3)
+    +mr      r3,r29
+     li      r4,18
+     mr      r5,r27
+    -lwz     r12,0(r30)
+    +lwz     r12,0(r29)
+     lwz     r12,92(r12)
+     mtctr   r12
+     bctrl
+    -mr      r3,r31
+    -lwz     r12,0(r31)
+    +mr      r3,r30
+    +lwz     r12,0(r30)
+     lwz     r12,72(r12)
+     mtctr   r12
+     bctrl
+     fmr     f31,f1
+    -mr      r3,r29
+    -lwz     r12,0(r29)
+    +mr      r3,r28
+    +lwz     r12,0(r28)
+     lwz     r12,44(r12)
+     mtctr   r12
+    @@ -92,5 +92,5 @@
+     fcmpu   cr0,f0,f2
+     bne <addr>
+    -lfs     f0,16(r28)
+    +lfs     f0,16(r31)
+     fmuls   f1,f0,f31
+     b <addr>
+    @@ -99,8 +99,9 @@
+     lis     r3,0
+     lfs     f0,0(r3)
+    -fmuls   f31,f0,f1
+    -mr      r3,r30
+    +fmuls   f0,f0,f1
+    +fneg    f31,f0
+    +mr      r3,r29
+     li      r4,0
+    -lwz     r12,0(r30)
+    +lwz     r12,0(r29)
+     lwz     r12,32(r12)
+     mtctr   r12
+    @@ -114,6 +115,5 @@
+     extsh   r7,r0
+     bl <addr>
+    -fneg    f0,f31
+    -stfs    f0,60(r3)
+    +stfs    f31,60(r3)
+     psq_l   f31,56(r1),0,0
+     lfd     f31,48(r1)
+DIFF exitStatus__37ftWarioStatusUniqProcessSpecialHiJumpFP16soModuleAccesseri exitStatus__37ftWarioStatusUniqProcessSpecialHiJumpFP16soModuleAccesseri 100 100
+    --- target
+    +++ candidate
+    @@ -10,9 +10,9 @@
+     bne <addr>
+     lwz     r3,216(r4)
+    -lwz     r31,124(r3)
+    -lwz     r30,12(r3)
+    -lwz     r29,8(r4)
+    -mr      r3,r29
+    -lwz     r12,60(r29)
+    +lwz     r30,124(r3)
+    +lwz     r29,12(r3)
+    +lwz     r31,8(r4)
+    +mr      r3,r31
+    +lwz     r12,60(r31)
+     lwz     r12,168(r12)
+     mtctr   r12
+    @@ -20,5 +20,5 @@
+     cmpwi   r3,21
+     bne <addr>
+    -mr      r3,r29
+    +mr      r3,r31
+     li      r4,60
+     lis     r5,0
+    @@ -30,7 +30,7 @@
+     bl <addr>
+     bl <addr>
+    -lwz     r29,8(r3)
+    +lwz     r31,8(r3)
+     b <addr>
+    -mr      r3,r29
+    +mr      r3,r31
+     li      r4,60
+     lis     r5,0
+    @@ -42,25 +42,25 @@
+     bl <addr>
+     bl <addr>
+    -lwz     r29,8(r3)
+    -lfs     f31,24(r29)
+    -mr      r3,r30
+    -lwz     r12,0(r30)
+    +lwz     r31,8(r3)
+    +lfs     f31,24(r31)
+    +mr      r3,r29
+    +lwz     r12,0(r29)
+     lwz     r12,44(r12)
+     mtctr   r12
+     bctrl
+    -lfs     f0,20(r29)
+    +lfs     f0,20(r31)
+     fmuls   f0,f0,f1
+     stfs    f0,8(r1)
+     stfs    f31,12(r1)
+    -mr      r3,r31
+    +mr      r3,r30
+     li      r4,50
+     mr      r5,r28
+    -lwz     r12,0(r31)
+    +lwz     r12,0(r30)
+     lwz     r12,92(r12)
+     mtctr   r12
+     bctrl
+    -mr      r3,r31
+    +mr      r3,r30
+     li      r4,3
+    -lwz     r12,0(r31)
+    +lwz     r12,0(r30)
+     lwz     r12,32(r12)
+     mtctr   r12
+Candidate-only functions (often unreferenced weak inlines the linker strips): checkTransitionPrecede__19soStatusUniqProcessFP16soModuleAccesserPi, leaveStop__19soStatusUniqProcessFP16soModuleAccesserib, onChangeLr__19soStatusUniqProcessFP16soModuleAccesserff, checkAttack__19soStatusUniqProcessFP16soModuleAccesserPvf, checkDamage__19soStatusUniqProcessFP16soModuleAccesserPv, execFixCamera__19soStatusUniqProcessFP16soModuleAccesser, execFixPos__19soStatusUniqProcessFP16soModuleAccesser, execFixPosCounter__19soStatusUniqProcessFP16soModuleAccesser, execMapCorrection__19soStatusUniqProcessFP16soModuleAccesser, execStop__19soStatusUniqProcessFP16soModuleAccesser, execStatus__19soStatusUniqProcessFP16soModuleAccesser, __dt__19soStatusUniqProcessFv, exitStatus__19soStatusUniqProcessFP16soModuleAccesseri, initStatus__19soStatusUniqProcessFP16soModuleAccesser
+SAME section .rodata: target 16 bytes, candidate 16 bytes
+DIFF section .data: target 200 bytes, candidate 3112 bytes
+SAME section .ctors: target 4 bytes, candidate 4 bytes
+Instruction diagnostics: 3/5. Section contents differ. Branches/relocations are normalized; BSS size is not covered. This is not byte-match acceptance. Final word is always the full-REL probe.

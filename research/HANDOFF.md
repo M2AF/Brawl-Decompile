@@ -7,22 +7,20 @@ task: -
 lease_until: -
 repo: ../brawl
 verify: cd ../brawl; ../.venv/Scripts/python.exe configure.py --version RSBE01_01; Remove-Item -LiteralPath build/RSBE01_01/ok -ErrorAction SilentlyContinue; ../.venv/Scripts/ninja.exe
-verified: e7def40 · Main e7def40 clean: Link eight commits integrated, five accepted source-linked TUs; clean127/127, independent verifier/tests/originals, all five accepted Link fullREL probes + heal PASS.583/4403 linked instances. Allowlist/source-input audit PASS. No pushes. · 2026-10-03T01:41-03:00
-head: e7def40 (rsbe01_01-support) clean
-updated: 2026-10-03T01:41-03:00 · codex
+verified: 3c7e4ab · OK: 127/127 with mo_fighter/ft_donkey/ft_donkey_status_uniq_process_special_lw_loop promoted · 2026-10-07T02:27-03:00
+head: 9ae8a81 (rsbe01_01-support) clean
+updated: 2026-10-07T02:54-03:00 · claude
+
+resources: -
 
 ## Now
-- Link handover finished; main rsbe01_01-support clean e7def40, eight worktree commits integrated.
-- Five source-linked TUs: Slashd590d7c, Wait6bc9d55, Boomerang20f3a9f, Bombc5b80da, combined Finalc8f9446.
-- Main clean127/127, independent verifier/tests/originals, five Link fullREL probes and heal regression PASS.
-- 583/4403 source-linked object instances (DOL67/1722, REL516/2681).
-- SlashEnd80c4039 NonMatching4/5;18 bounded variants, best retained. MK HitWait remains parked11/12.
-- brawl-codex10/codex-link clean4f193b8 fully integrated; retain as evidence, never replay.
-- Root BrawlTool fix709766f: missing-function scores rejected, exact byte restoration,41 tests PASS.
-- No running build/permuter, no pushes/original edits; target evidence private.
+- Main rsbe01_01-support clean at 9ae8a81; everything committed locally, nothing pushed.
+- Today: Claude batch 14 SOURCE-LINKED (Wario 3, Donkey 8, G&W 3) + 2 parked; Codex batch 6 SOURCE-LINKED (R.O.B. 2, Jigglypuff 1, Yoshi 3) integrated and re-verified (build --clean 127/127, independent check, 9 full-REL probes).
+- Removed all integrated Codex worktrees (brawl-codex8..14) and codex/* branches; remaining branches: main, port/upstream-prs, rsbe01_01-support. New Codex work needs a fresh worktree.
+- No running processes; no active leases.
 
 ## Next
-- Check live main/lease/claims. Read PROJECT_STATE and codex_parallel/LINK_STATUS. Fox/Wolf manual reflector splits are fallback candidates; optional parked Link/MK near-misses only with a new bounded hypothesis.
+- Tomorrow: choose fighters per agent; see board Next.
 
 ## Traps
 - Fighter units owning shared weak RTTI: emission = reverse class-declaration order; include per-class ft_kinetic_energy_*.h headers in the needed order (see special_s). Name shared RTTI labels (__RTTI__...) so emitted copies dedupe.
@@ -37,6 +35,10 @@ updated: 2026-10-03T01:41-03:00 · codex
 - Use probe_source_rel.py to compile before source probing; no stale object acceptance.
 - Variants -f is exact: missing names fail, source bytes restore. WholeREL remains acceptance.
 - Preserve all journal history; report source-linked separately from function-only wins.
+- dtk keeps outputs of old split layouts in build/<module>/asm even after build --clean: duplicate decodes of one address. brawltool.analysis dedupes (newest file wins); don't trust raw grep counts there.
+- Check the result of handoff.py claim before running git commands in the same step (a refused claim once let a cherry-pick start; aborted).
+- Calibrate module vtable slots by compiling candidate calls; header line order is not vtable order (soModelModuleImpl).
+- One __sinit per TU: a status class registered by the fighter's main __sinit is part of the main TU, not a status TU (Fox/Wolf).
 
 ## Pointers
 - BrawlTool: research/brawltool/README.md (use `brawltool-cli.bat build|check|diff|probe|promote|integrate|cleanup`).
@@ -44,3 +46,10 @@ updated: 2026-10-03T01:41-03:00 · codex
 - PROJECT_STATE.md, codex_parallel/LINK_STATUS.md, FIGHTERS_STATUS.md, MK_FINALS_STATUS.md; latest journal.
 - evidence/nonmatching/heal/, dxgarden/, dxyorster/ (private evidence).
 - ../brawl/docs/RSBE01_01.md (matching/UB/lifetime details); config/RSBE01_01/verified_objects.txt.
+- STRATEGY_UPDATE_2026-10-06.md and CLAUDE_NEXT_TASK.md; skill_updates/2026-10-06/validation.json records documentation checks, not a game build.
+
+## Skills
+- Matching workflow -> wii-decompile | used: gates/ownership | source: installed local Wii bundle | Claude: C:/Users/balla/.claude/skills/wii-decompile/SKILL.md | Codex: C:/Users/balla/.codex/skills/wii-decompile/SKILL.md
+- Callee/platform analysis -> wii-dol-rel-analyze | used: references/local-inventories.md drove analysis.py design (exact reloc-aware fingerprints, no runtime bases, decode-failure != absence) | source: installed local Wii bundle | Claude: C:/Users/balla/.claude/skills/wii-dol-rel-analyze/SKILL.md | Codex: C:/Users/balla/.codex/skills/wii-dol-rel-analyze/SKILL.md
+- RTTI/signatures/TU structure -> wii-cpp-layout-recover | used: evidence table + calibration compiles (Zelda/MK finals); __sinit-ownership reasoning for Fox/Wolf | source: installed local Wii bundle | Claude: C:/Users/balla/.claude/skills/wii-cpp-layout-recover/SKILL.md | Codex: C:/Users/balla/.codex/skills/wii-cpp-layout-recover/SKILL.md
+- Compilation/diffs -> wii-codewarrior-match | used: exact-symbol diff + full-REL gates | source: installed local Wii bundle | Claude: C:/Users/balla/.claude/skills/wii-codewarrior-match/SKILL.md | Codex: C:/Users/balla/.codex/skills/wii-codewarrior-match/SKILL.md

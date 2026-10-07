@@ -1,0 +1,23 @@
+Checkout: C:\Users\balla\Documents\Brawl Decompile\brawl-codex14 (codex/three-fighters)
+DIFF exitStatus__43ftRobotStatusUniqProcessSpecialBurnerAttackFP16soModuleAccesseri exitStatus__43ftRobotStatusUniqProcessSpecialBurnerAttackFP16soModuleAccesseri 26 26
+    --- target
+    +++ candidate
+    @@ -9,5 +9,5 @@
+     li      r5,7
+     lwz     r12,0(r3)
+    -lwz     r12,232(r12)
+    +lwz     r12,244(r12)
+     mtctr   r12
+     bctrl
+    @@ -17,5 +17,5 @@
+     li      r5,7
+     lwz     r12,0(r3)
+    -lwz     r12,232(r12)
+    +lwz     r12,244(r12)
+     mtctr   r12
+     bctrl
+Candidate-only functions (often unreferenced weak inlines the linker strips): __ct__5Vec3fFfff, checkTransitionPrecede__19soStatusUniqProcessFP16soModuleAccesserPi, leaveStop__19soStatusUniqProcessFP16soModuleAccesserib, onChangeLr__19soStatusUniqProcessFP16soModuleAccesserff, checkAttack__19soStatusUniqProcessFP16soModuleAccesserPvf, checkDamage__19soStatusUniqProcessFP16soModuleAccesserPv, execFixCamera__19soStatusUniqProcessFP16soModuleAccesser, execFixPosCounter__19soStatusUniqProcessFP16soModuleAccesser, execMapCorrection__19soStatusUniqProcessFP16soModuleAccesser, execStop__19soStatusUniqProcessFP16soModuleAccesser, __dt__19soStatusUniqProcessFv, execFixPos__19soStatusUniqProcessFP16soModuleAccesser, execStatus__19soStatusUniqProcessFP16soModuleAccesser, exitStatus__19soStatusUniqProcessFP16soModuleAccesseri, initStatus__19soStatusUniqProcessFP16soModuleAccesser
+DIFF section .rodata: target 16 bytes, candidate 12 bytes
+DIFF section .data: target 128 bytes, candidate 484 bytes
+SAME section .ctors: target 4 bytes, candidate 4 bytes
+Instruction diagnostics: 6/7. Section contents differ. Branches/relocations are normalized; BSS size is not covered. This is not byte-match acceptance. Final word is always the full-REL probe.

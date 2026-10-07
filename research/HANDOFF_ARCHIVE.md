@@ -1094,3 +1094,106 @@
 ### 2026-10-02T23:27-03:00 · codex · verify · 415f2e6 (rsbe01_01-support) clean
 - verified: Main integration clean127/127, independent verifier/tests PASS,17 new source probes + affected Zelda hi/hi2/hi3 + heal PASS; originals unchanged
 - All19 fighters2 commits integrated; doc followup added. Ready to start MK finals isolated worktree from this main. No push.
+
+### 2026-10-02T23:29-03:00 · codex · checkpoint · 415f2e6 (rsbe01_01-support) clean
+- Starting brawl-codex9/codex-mk-finals baseline build/check at415f2e6; originals local ignored copy, pinned submodules initialized. Logs mk_finals/baseline_*.log. First gallery owns textCC64..D21C rodata30..40 data5E50..5ED8 bss198..1A8 ctorsC..10; target floatpool1/360/0 then rawword1. No edits before baseline gates.
+
+### 2026-10-02T23:31-03:00 · codex · checkpoint · 415f2e6 (rsbe01_01-support) clean
+- codex9 baseline build/check127/127 PASS. Gallery owned sections confirmed; try extern const int ftMetaknightFinalAttackGalleryUnusedWord=1 after methods to emit trailing unreferenced word. FullREL proof required; symbol placement/name ownership may need split label.
+
+### 2026-10-02T23:31-03:00 · codex · note · 415f2e6 (rsbe01_01-support) clean
+- codex-parallel: brawl-codex9: Local review ft_metaknight/mo_fighter/ft_metaknight/ft_metaknight_status_uniq_process_final_attack_gallery: full source REL matches; no promotion. Evidence evidence\nonmatching\ft_metaknight\brawl-codex9\ft_metaknight_status_uniq_process_final_attack_gallery_20261003T023136.124080Z.
+
+### 2026-10-02T23:32-03:00 · codex · note · 415f2e6 (rsbe01_01-support) clean
+- codex-parallel: brawl-codex9: Promoted mo_fighter/ft_metaknight/ft_metaknight_status_uniq_process_final_attack_gallery (ft_metaknight): full-REL probe byte-identical, 127/127, independent check OK.
+
+### 2026-10-02T23:36-03:00 · codex · checkpoint · 415f2e6 (rsbe01_01-support) clean
+- Gallery source-linked in codex/mk-finals dad9d5e: full ft_metaknight REL byte match, fresh127/127, independent original verifier/tests, post-promotion probe PASS. Main remains415f2e6.
+- Starting FinalEnd in codex9: text D21C..D6EC, rodata40..48, data5ED8..5F58, bss1A8..1B8, ctors10..14; all ends exclusive. Private target/evidence mk_finals/end_target.txt.
+
+### 2026-10-02T23:39-03:00 · codex · note · 415f2e6 (rsbe01_01-support) clean
+- codex-parallel: brawl-codex9: Local review ft_metaknight/mo_fighter/ft_metaknight/ft_metaknight_status_uniq_process_final_end: full source REL not accepted; no promotion. Evidence evidence\nonmatching\ft_metaknight\brawl-codex9\ft_metaknight_status_uniq_process_final_end_20261003T023838.574034Z.
+
+### 2026-10-02T23:40-03:00 · codex · note · 415f2e6 (rsbe01_01-support) clean
+- codex-parallel: brawl-codex9: Local review ft_metaknight/mo_fighter/ft_metaknight/ft_metaknight_status_uniq_process_final_end: full source REL not accepted; no promotion. Evidence evidence\nonmatching\ft_metaknight\brawl-codex9\ft_metaknight_status_uniq_process_final_end_20261003T024002.482752Z.
+
+### 2026-10-02T23:40-03:00 · codex · note · 415f2e6 (rsbe01_01-support) clean
+- codex-parallel: brawl-codex9: Local review ft_metaknight/mo_fighter/ft_metaknight/ft_metaknight_status_uniq_process_final_end: full source REL not accepted; no promotion. Evidence evidence\nonmatching\ft_metaknight\brawl-codex9\ft_metaknight_status_uniq_process_final_end_20261003T024027.474351Z.
+
+### 2026-10-02T23:40-03:00 · codex · note · 415f2e6 (rsbe01_01-support) clean
+- codex-parallel: brawl-codex9: Local review ft_metaknight/mo_fighter/ft_metaknight/ft_metaknight_status_uniq_process_final_end: full source REL matches; no promotion. Evidence evidence\nonmatching\ft_metaknight\brawl-codex9\ft_metaknight_status_uniq_process_final_end_20261003T024056.135073Z.
+
+### 2026-10-02T23:41-03:00 · codex · note · 415f2e6 (rsbe01_01-support) clean
+- codex-parallel: brawl-codex9: Promoted mo_fighter/ft_metaknight/ft_metaknight_status_uniq_process_final_end (ft_metaknight): full-REL probe byte-identical, 127/127, independent check OK.
+
+### 2026-10-02T23:42-03:00 · codex · checkpoint · 415f2e6 (rsbe01_01-support) clean
+- FinalEnd source-linked:9/9 functions, owned data and relocations whole-REL byte-identical; promotion fresh127/127 and independent original check/tests/postprobe PASS. Next FinalHitWait.
+- FinalHitWait owns text D6EC..DD64, data5F58..5FD8, bss1B8..1C8, ctors14..18; no rodata, exclusive ends. Includes shared event44E/unlink helpers. Evidence private mk_finals/.
+
+### 2026-10-02T23:44-03:00 · codex · checkpoint · 415f2e6 (rsbe01_01-support) clean
+- FinalEnd commit3d00d1b accepted9/9 plus owned sections after all gates. FinalHitWait draft/symbol names now in codex9 NonMatching; review running (symbol edits regenerate splits), log evidence/nonmatching/mk_finals/hit_wait_review1.log.
+
+### 2026-10-02T23:44-03:00 · codex · note · 415f2e6 (rsbe01_01-support) clean
+- codex-parallel: brawl-codex9: Local review ft_metaknight/mo_fighter/ft_metaknight/ft_metaknight_status_uniq_process_final_hit_wait: full source REL not accepted; no promotion. Evidence evidence\nonmatching\ft_metaknight\brawl-codex9\ft_metaknight_status_uniq_process_final_hit_wait_20261003T024329.927917Z.
+
+### 2026-10-02T23:44-03:00 · codex · note · 415f2e6 (rsbe01_01-support) clean
+- codex-parallel: brawl-codex9: Local review ft_metaknight/mo_fighter/ft_metaknight/ft_metaknight_status_uniq_process_final_hit_wait: full source REL not accepted; no promotion. Evidence evidence\nonmatching\ft_metaknight\brawl-codex9\ft_metaknight_status_uniq_process_final_hit_wait_20261003T024453.604558Z.
+
+### 2026-10-02T23:49-03:00 · codex · note · 415f2e6 (rsbe01_01-support) clean
+- codex-parallel: brawl-codex9: Local review ft_metaknight/mo_fighter/ft_metaknight/ft_metaknight_status_uniq_process_final_hit_wait: full source REL not accepted; no promotion. Evidence evidence\nonmatching\ft_metaknight\brawl-codex9\ft_metaknight_status_uniq_process_final_hit_wait_20261003T024946.914344Z.
+
+### 2026-10-02T23:50-03:00 · codex · checkpoint · 415f2e6 (rsbe01_01-support) clean
+- MK branch clean f515256: Gallery dad9d5e and End3d00d1b accepted source-linked; HitWait f515256 parked11/12 (entry load CSE), fullREL fails, NonMatching remains.25 bounded variants saved, no flag/permuter sweep.
+- Starting final clean worktree build/check before authorized main integration; logs mk_finals/final_worktree_*.log. Main clean415f2e6.
+
+### 2026-10-02T23:52-03:00 · tool · verify · 4b478ca (rsbe01_01-support) clean
+- verified: OK: 127/127 after integration
+- Integrated 3 commit(s) from codex/mk-finals: clean rebuild 127/127, independent OK, probes OK for mo_fighter/ft_metaknight/ft_metaknight_status_uniq_process_final_attack_gallery, mo_fighter/ft_metaknight/ft_metaknight_status_uniq_process_final_end.
+
+### 2026-10-02T23:54-03:00 · codex · verify · 4b478ca (rsbe01_01-support) clean
+- verified: Main4b478ca clean after all3 MK commits; clean build127/127, independent verifier/tests/original comparison PASS, Gallery+End fullREL byte-identical and heal regression PASS;578/4405 source-linked instances.
+- Main IDs: Gallery5a512ec, End2db2e38, parked HitWait4b478ca. Local branch codex/mk-finals f515256 retained clean. No jobs/push/original changes.
+
+### 2026-10-02T23:54-03:00 · codex · handoff · 4b478ca (rsbe01_01-support) clean
+- Authorized integration complete main4b478ca clean. Fighters2 integrated17 source-linked+2parked; MK integrated2source-linked (Gallery5a512ec,End2db2e38)+HitWait parked11/12 in4b478ca.
+- Main clean127/127, independent verifier/tests/original check, accepted MK fullREL and heal regression PASS. No running jobs/push/original edits. PROJECT_STATE/MK_FINALS_STATUS/HANDOFF board synced; retained worktrees already integrated.
+- next: HitWait stays NonMatching: initStatus redundant entry reload/register issue; best normal source and25 bounded variants in evidence/nonmatching/mk_finals/hit_wait_*. Revisit only with new bounded idea, then fullREL+promotion127/127+independent check. Otherwise await next TU task.
+
+### 2026-10-02T23:56-03:00 · codex · claim · 4b478ca (rsbe01_01-support) clean
+- task: Link status manual splits and matching in codex/link
+- lease until 2026-10-03T02:56-03:00
+
+### 2026-10-02T23:57-03:00 · codex · checkpoint · 4b478ca (rsbe01_01-support) clean
+- Created brawl-codex10 codex/link from clean main4b478ca. Local ignored originals/tool copies, submodules pinned. Starting baseline clean build/check, logs evidence/nonmatching/link/baseline_*.log. No main code edits.
+
+### 2026-10-03T00:00-03:00 · codex · checkpoint · 4b478ca (rsbe01_01-support) clean
+- Baseline codex10 clean build/check127/127 PASS. Applied6 manually audited Link TUs via brawltool/apply_status_splits.py:5 simple units + all3 Final classes in one TU. Both configs mirrored, all NonMatching, no source yet.
+- Final ownership F998..10F5C, RO60..78, data83F8..8560, BSS180..1B0, ctors14..18. One sinit10EAC creates three instances; generator cannot split it. ControllerRTTI8068..80B8 stays extracted (EE14 only); BaseItem8250..837C belongs Bomb (F750 cast). Rebuild/check before source, logs link/splits_*.log.
+
+### 2026-10-03T00:02-03:00 · codex · checkpoint · 4b478ca (rsbe01_01-support) clean
+- Six manual Link splits verified127/127 with all units NonMatching; independent originals/tests PASS. Splits committed in codex/link (see gitHEAD). Starting Slash TU F26C..F348, data80B8..8150, BSS140..150, ctors4..8; no RO.
+
+### 2026-10-03T00:04-03:00 · codex · note · 4b478ca (rsbe01_01-support) clean
+- codex-parallel: brawl-codex10: Local review ft_link/mo_fighter/ft_link/ft_link_status_uniq_process_special_r_slash: full source REL matches; no promotion. Evidence evidence\nonmatching\ft_link\brawl-codex10\ft_link_status_uniq_process_special_r_slash_20261003T030300.192139Z.
+
+### 2026-10-03T00:05-03:00 · codex · note · 4b478ca (rsbe01_01-support) clean
+- codex-parallel: brawl-codex10: Promoted mo_fighter/ft_link/ft_link_status_uniq_process_special_r_slash (ft_link): full-REL probe byte-identical, 127/127, independent check OK.
+
+### 2026-10-03T00:05-03:00 · codex · checkpoint · 4b478ca (rsbe01_01-support) clean
+- Link Slash accepted17/17 + fullREL190320 SHA1cf0f6e708b6cfec180edcb614036f405d5861570; source promotion127/127, independent originals/tests and postprobe PASS; local commit recorded. Starting SlashEnd exact splits unchanged.
+
+### 2026-10-03T00:07-03:00 · codex · note · 4b478ca (rsbe01_01-support) clean
+- codex-parallel: brawl-codex10: Local review ft_link/mo_fighter/ft_link/ft_link_status_uniq_process_special_r_slash_end: full source REL not accepted; no promotion. Evidence evidence\nonmatching\ft_link\brawl-codex10\ft_link_status_uniq_process_special_r_slash_end_20261003T030610.161344Z.
+
+### 2026-10-03T00:36-03:00 · codex · note · 4b478ca (rsbe01_01-support) clean
+- codex-parallel: brawl-codex10: Local review ft_link/mo_fighter/ft_link/ft_link_status_uniq_process_special_r_slash_end: full source REL not accepted; no promotion. Evidence evidence\nonmatching\ft_link\brawl-codex10\ft_link_status_uniq_process_special_r_slash_end_20261003T033628.319693Z.
+
+### 2026-10-03T00:36-03:00 · codex · note · 4b478ca (rsbe01_01-support) clean
+- codex-parallel: brawl-codex10: Local review ft_link/mo_fighter/ft_link/ft_link_status_uniq_process_special_r_slash_end: full source REL not accepted; no promotion. Evidence evidence\nonmatching\ft_link\brawl-codex10\ft_link_status_uniq_process_special_r_slash_end_20261003T033651.221378Z.
+
+### 2026-10-03T00:39-03:00 · codex · checkpoint · 4b478ca (rsbe01_01-support) clean
+- codex/link: Slash source-linked1791328 after fullREL/probe/promotion127/127+independent PASS. SlashEnd parked NonMatching4/5; one multiply operand-order difference,14 bounded variants, private link/slash_end_*.
+- next: Wait: text10F5C..11084 data8560..85D0 bss1B0..1C0 ctors18..1C no rodata. Implement helper and three forwarding overrides.
+
+### 2026-10-03T00:42-03:00 · codex · note · 4b478ca (rsbe01_01-support) clean
+- codex-parallel: brawl-codex10: Local review ft_link/mo_fighter/ft_link/ft_link_status_uniq_process_wait: full source REL not accepted; no promotion. Evidence evidence\nonmatching\ft_link\brawl-codex10\ft_link_status_uniq_process_wait_20261003T034106.262669Z.

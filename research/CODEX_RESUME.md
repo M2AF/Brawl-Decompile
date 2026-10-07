@@ -1,5 +1,7 @@
 # Codex resume checkpoint — 2026-10-01
 
+**Historical checkpoint:** for current pickup, read [PROJECT_STATE.md](PROJECT_STATE.md), live HANDOFF and [CLAUDE_NEXT_TASK.md](CLAUDE_NEXT_TASK.md). The October 6 plan is [STRATEGY_UPDATE_2026-10-06.md](STRATEGY_UPDATE_2026-10-06.md). Commits, counts and tasks below describe October 1 and must not be replayed as current work.
+
 Read HANDOFF.md for live ownership, then PROJECT_STATE.md and the last HANDOFF_LOG.md entry. They distinguish the last
 verified implementation checkpoint from documentation-only commits and dirty work.
 

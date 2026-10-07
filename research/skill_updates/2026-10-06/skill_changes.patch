@@ -1,0 +1,418 @@
+--- C:\Users\balla\.codex\skills\wii-decompile\references\m2af-workbench.md.before
++++ C:\Users\balla\.codex\skills\wii-decompile\references\m2af-workbench.md
+@@ -44,6 +44,33 @@
+ 
+ Use the existing promotion gates when a candidate is ready: full probe, version-specific MatchingFor/allowlist update, complete build, independent check, and re-probe. Keep rollback behavior and expected hashes intact. Read the workbench's documentation requirements for techniques and undefined-behavior review. Do not use `autopilot`, `integrate`, or `cleanup` for a simple analysis request: these have broader commit/merge/delete effects. Inspect their scope and local ownership instructions if the user requests those operations.
+ 
++## Established configuration and bounded analysis
++
++Observed local Brawl Rev1 configuration on 2026-10-06: the linker and game
++units use GC/3.0a5.2; cflags_fighter uses -O2,s and cflags_rel disables small
++data with -sdata 0/-sdata2 0. This is a dated project-specific observation,
++not a universal Wii flag recipe. Read configure.py and the actual per-object
++compiler command, including library overrides, before use. Keep the verified
++settings; do not substitute generic compiler/ABI flags or run broad sweeps.
++
++Inventory all actual modules, including ft_*, st_* and sora_*; vtables/RTTI
++can live in .data as well as .rodata. Identify a middleware dependency from
++target metadata/calls or authoritative source before treating it as present;
++do not infer Havok/hkMemory from a different game's plan. ABI evidence includes
++floating returns, hidden aggregate arguments and this adjustments, not just
++integer argument registers.
++
++Use existing parsers to produce a small private known-library suggestion
++index and hardware/API dependency report for the next candidate. Explicit
++checkout routing, confidence/provenance, and reproducible cache keys prevent
++stale results. These analysis helpers are optional acceleration; their presence
++in a plan does not mean the corresponding CLI command already exists.
++
++BrawlTool variants -f expects an exact target or paired candidate name. Confirm
++the name exists and the baseline was compiled; a missing name must not produce
++a zero-difference score. Preserve exact original source bytes on restoration.
++Function diagnostics remain subordinate to full-REL and 127/127 gates.
++
+ ## Resume efficiently
+ 
+ Inspect current source/config and private evidence before relying on progress HTML or dated logs. Preserve original inputs and target metadata. Use the project's existing journal when available; otherwise keep a small task ledger in the active workspace. Refresh status only after distinguishing newly verified results from inherited state.
+--- C:\Users\balla\.codex\skills\wii-decompile\SKILL.md.before
++++ C:\Users\balla\.codex\skills\wii-decompile\SKILL.md
+@@ -47,6 +47,20 @@
+ 
+ For the first target, collect function address or module/section/offset, boundaries, assembly, caller/callee references, original bytes or object identity, known types, and build configuration. Select a bounded function with useful callers and few dependencies. Avoid starting by exporting the whole game as thousands of unrelated C files.
+ 
++## Reuse local analysis before reconstructing
++
++When repeated library/callee identification is expensive, seed a small local
++recognition index from verified SDK/runtime/NW4R implementations, strings,
++RTTI and caller evidence. Relocation-aware fingerprints propose candidates;
++they do not prove names, signatures or source boundaries. Keep raw indexes
++private and require contextual checks before a proposed symbol rename.
++
++For port scoping, inventory actual paired-single/GQR, cache/MMIO and OS/GX/
++audio/input/network dependencies while analyzing the active module. Separate
++confirmed accesses from suspicious constants and memory-region guesses.
++Keep this bounded so identification tooling helps the next TU. Continue
++matching work without waiting for a complete whole-game platform inventory.
++
+ ## 5. Reconstruct and verify incrementally
+ 
+ 1. Preserve original evidence and write a concise behavioral hypothesis.
+--- C:\Users\balla\.claude\skills\wii-decompile\references\m2af-workbench.md.before
++++ C:\Users\balla\.claude\skills\wii-decompile\references\m2af-workbench.md
+@@ -44,6 +44,33 @@
+ 
+ Use the existing promotion gates when a candidate is ready: full probe, version-specific MatchingFor/allowlist update, complete build, independent check, and re-probe. Keep rollback behavior and expected hashes intact. Read the workbench's documentation requirements for techniques and undefined-behavior review. Do not use `autopilot`, `integrate`, or `cleanup` for a simple analysis request: these have broader commit/merge/delete effects. Inspect their scope and local ownership instructions if the user requests those operations.
+ 
++## Established configuration and bounded analysis
++
++Observed local Brawl Rev1 configuration on 2026-10-06: the linker and game
++units use GC/3.0a5.2; cflags_fighter uses -O2,s and cflags_rel disables small
++data with -sdata 0/-sdata2 0. This is a dated project-specific observation,
++not a universal Wii flag recipe. Read configure.py and the actual per-object
++compiler command, including library overrides, before use. Keep the verified
++settings; do not substitute generic compiler/ABI flags or run broad sweeps.
++
++Inventory all actual modules, including ft_*, st_* and sora_*; vtables/RTTI
++can live in .data as well as .rodata. Identify a middleware dependency from
++target metadata/calls or authoritative source before treating it as present;
++do not infer Havok/hkMemory from a different game's plan. ABI evidence includes
++floating returns, hidden aggregate arguments and this adjustments, not just
++integer argument registers.
++
++Use existing parsers to produce a small private known-library suggestion
++index and hardware/API dependency report for the next candidate. Explicit
++checkout routing, confidence/provenance, and reproducible cache keys prevent
++stale results. These analysis helpers are optional acceleration; their presence
++in a plan does not mean the corresponding CLI command already exists.
++
++BrawlTool variants -f expects an exact target or paired candidate name. Confirm
++the name exists and the baseline was compiled; a missing name must not produce
++a zero-difference score. Preserve exact original source bytes on restoration.
++Function diagnostics remain subordinate to full-REL and 127/127 gates.
++
+ ## Resume efficiently
+ 
+ Inspect current source/config and private evidence before relying on progress HTML or dated logs. Preserve original inputs and target metadata. Use the project's existing journal when available; otherwise keep a small task ledger in the active workspace. Refresh status only after distinguishing newly verified results from inherited state.
+--- C:\Users\balla\.claude\skills\wii-decompile\SKILL.md.before
++++ C:\Users\balla\.claude\skills\wii-decompile\SKILL.md
+@@ -47,6 +47,20 @@
+ 
+ For the first target, collect function address or module/section/offset, boundaries, assembly, caller/callee references, original bytes or object identity, known types, and build configuration. Select a bounded function with useful callers and few dependencies. Avoid starting by exporting the whole game as thousands of unrelated C files.
+ 
++## Reuse local analysis before reconstructing
++
++When repeated library/callee identification is expensive, seed a small local
++recognition index from verified SDK/runtime/NW4R implementations, strings,
++RTTI and caller evidence. Relocation-aware fingerprints propose candidates;
++they do not prove names, signatures or source boundaries. Keep raw indexes
++private and require contextual checks before a proposed symbol rename.
++
++For port scoping, inventory actual paired-single/GQR, cache/MMIO and OS/GX/
++audio/input/network dependencies while analyzing the active module. Separate
++confirmed accesses from suspicious constants and memory-region guesses.
++Keep this bounded so identification tooling helps the next TU. Continue
++matching work without waiting for a complete whole-game platform inventory.
++
+ ## 5. Reconstruct and verify incrementally
+ 
+ 1. Preserve original evidence and write a concise behavioral hypothesis.
+--- C:\Users\balla\.codex\skills\wii-dol-rel-analyze\references\local-inventories.md.before
++++ C:\Users\balla\.codex\skills\wii-dol-rel-analyze\references\local-inventories.md
+@@ -0,0 +1,81 @@
++# Local recognition and hardware dependency inventories
++
++Use this workflow when repeated SDK/callee identification or port scoping is
++costing time. It produces evidence-backed suggestions, not automatic symbol
++patches or source promotion. Reuse the project's parsers and decoded assembly;
++do not build a second unvalidated DOL/REL decoder merely to index it.
++
++## Known-function recognition
++
++Seed a small local index from named, verified target implementations and
++public SDK/runtime/NW4R source with recorded provenance. Record input revision,
++module/section identity, function bounds, symbol, reference revision, actual
++compiler command when available, and evidence source. Compiler/ABI and library
++version context matter; a different game's implementation is a hypothesis.
++
++Use a relocation-aware exact instruction fingerprint as a candidate filter.
++Preserve registers, nonrelocated immediates, local branch destinations and
++control flow. Only normalize fields identified by a trusted relocation parser;
++retain relocation type, location, addend and resolved target separately.
++Never strip every number or branch operand. A CFG/approximate fingerprint is
++a lower-confidence hint, not identity. Tiny empty methods and repeated wrappers
++are ambiguous even when their instruction bytes agree.
++
++Corroborate proposals with callers, referenced data/strings, RTTI/vtable slots,
++ABI and field accesses. Record behavioral confidence separately from original
++name/signature confidence. Return types are not recoverable from a mangled
++name alone. Report ties and insufficient context rather than choosing a name.
++Emit a proposed symbols patch separately; applying it follows the project's
++ownership rules and subsequent compile/full-module gates.
++
++Suggested recognition record:
++
++| Field | Purpose |
++|---|---|
++| target_id | Revision plus DOL address, or REL module/section/offset |
++| reference_id | Source URL/path and pinned revision/object hash |
++| fingerprint_kind | Exact relocation-aware or approximate candidate filter |
++| proposed_name/signature | Explicitly unknown where evidence is incomplete |
++| confidence_behavior/name | Distinguish behavior from source spelling |
++| evidence/conflicts | Caller, data, RTTI/slot and ABI checks; competing matches |
++
++Cache against input binary, symbols/splits, parser version, index provenance
++and relevant compiler settings. Return compact summaries to the agent; keep
++the full machine evidence locally. Start with the active module and a small
++known-function seed, and expand only if the index demonstrably saves work.
++
++## Hardware dependency inventory
++
++Scan decoded executable sections for paired-single arithmetic and psq loads/
++stores; GQR accesses; cache/barrier operations; verified MMIO accesses; and
++arena/heap consumers with evidenced MEM1/MEM2 assumptions. Record direct OS,
++GX, audio, controller and DWC calls as API dependencies. Distinguish direct
++hardware access, arithmetic-semantics dependence and replaceable API calls.
++
++Each hit needs target_id, function, operation/API category, evidence location,
++confidence, possible false-positive explanation and proposed host interface.
++REL locations remain section-relative; a runtime address is unknown until
++actual section bases are established. A high-valued literal is not proof of
++MMIO or a memory-region assumption. Generic PowerPC decoders may misdecode
++paired-single instructions; use confirmed Gekko/Broadway decoding and report
++unsupported input explicitly. Strings/data/jump tables are not executable
++instructions. Empty output is not evidence of absence if decoding failed.
++
++The inventory scopes a later port; it does not change matching code, heap
++sizes, linker placement or compiler flags. Before replacing paired-single
++math, test rounding, quantization and exceptional values against a reference;
++scalar/vector expressions need not reproduce the console's arithmetic.
++
++## Small tool acceptance checks
++
++Use synthetic fixtures to distinguish relocation-field changes from changed
++registers/immediates/local branches, to retain ambiguous repeated matches,
++and to reject hardware-looking data or unresolved address claims. Check a few
++real known functions and hardware operations privately. Record coverage and
++unsupported cases. Failures must not be reported as zero findings or matches.
++
++Raw assembly, proprietary strings/data dumps, objects and derived instruction
++indexes stay in the project's private evidence directory, outside shareable
++source/skill packages. Generic code, schemas and synthetic fixtures may be
++shared after review. Inventory schemas and hashes are not a reason to upload
++the indexed game material to decomp.me or another service.
+--- C:\Users\balla\.codex\skills\wii-dol-rel-analyze\SKILL.md.before
++++ C:\Users\balla\.codex\skills\wii-dol-rel-analyze\SKILL.md
+@@ -37,6 +37,15 @@
+ 
+ Create a dependency graph only if it clarifies the actual module relationships. Produce a mapping table with module/section, file offset, size, analysis base, runtime base when known, and unresolved imports. Keep unknown values unknown. Feed correctly mapped assembly to reconstruction; a structural report alone is not decompilation.
+ 
++## Reusable analysis inventories
++
++For automated known-library suggestions or a platform-dependency map, read
++[local inventories](references/local-inventories.md). Start with verified
++function seeds and the active modules; preserve revision/address/relocation
++provenance, ambiguity and unsupported decoding. Keep raw indexes private.
++The reports support naming and port scoping, not automatic symbol mutation,
++compiler changes or a source-matching claim.
++
+ ## Brawl Rev 1 integration
+ 
+ For `M2AF/Brawl-Decompile`, inspect the current root README, `research/brawltool/README.md`, CLI implementation, and local project/handoff instructions. Target USA Rev 1 (`RSBE01_01`) only after input identity is confirmed. Resolve the separate adapted source checkout with explicit `--repo` before the command or `BRAWLTOOL_REPO`; do not replace it with upstream Rev 2. Run BrawlTool from `research/` using the configured Python environment. A public workbench clone omits its separate source checkout and some local tools. Do not treat saved logs as a fresh verification.
+--- C:\Users\balla\.claude\skills\wii-dol-rel-analyze\references\local-inventories.md.before
++++ C:\Users\balla\.claude\skills\wii-dol-rel-analyze\references\local-inventories.md
+@@ -0,0 +1,81 @@
++# Local recognition and hardware dependency inventories
++
++Use this workflow when repeated SDK/callee identification or port scoping is
++costing time. It produces evidence-backed suggestions, not automatic symbol
++patches or source promotion. Reuse the project's parsers and decoded assembly;
++do not build a second unvalidated DOL/REL decoder merely to index it.
++
++## Known-function recognition
++
++Seed a small local index from named, verified target implementations and
++public SDK/runtime/NW4R source with recorded provenance. Record input revision,
++module/section identity, function bounds, symbol, reference revision, actual
++compiler command when available, and evidence source. Compiler/ABI and library
++version context matter; a different game's implementation is a hypothesis.
++
++Use a relocation-aware exact instruction fingerprint as a candidate filter.
++Preserve registers, nonrelocated immediates, local branch destinations and
++control flow. Only normalize fields identified by a trusted relocation parser;
++retain relocation type, location, addend and resolved target separately.
++Never strip every number or branch operand. A CFG/approximate fingerprint is
++a lower-confidence hint, not identity. Tiny empty methods and repeated wrappers
++are ambiguous even when their instruction bytes agree.
++
++Corroborate proposals with callers, referenced data/strings, RTTI/vtable slots,
++ABI and field accesses. Record behavioral confidence separately from original
++name/signature confidence. Return types are not recoverable from a mangled
++name alone. Report ties and insufficient context rather than choosing a name.
++Emit a proposed symbols patch separately; applying it follows the project's
++ownership rules and subsequent compile/full-module gates.
++
++Suggested recognition record:
++
++| Field | Purpose |
++|---|---|
++| target_id | Revision plus DOL address, or REL module/section/offset |
++| reference_id | Source URL/path and pinned revision/object hash |
++| fingerprint_kind | Exact relocation-aware or approximate candidate filter |
++| proposed_name/signature | Explicitly unknown where evidence is incomplete |
++| confidence_behavior/name | Distinguish behavior from source spelling |
++| evidence/conflicts | Caller, data, RTTI/slot and ABI checks; competing matches |
++
++Cache against input binary, symbols/splits, parser version, index provenance
++and relevant compiler settings. Return compact summaries to the agent; keep
++the full machine evidence locally. Start with the active module and a small
++known-function seed, and expand only if the index demonstrably saves work.
++
++## Hardware dependency inventory
++
++Scan decoded executable sections for paired-single arithmetic and psq loads/
++stores; GQR accesses; cache/barrier operations; verified MMIO accesses; and
++arena/heap consumers with evidenced MEM1/MEM2 assumptions. Record direct OS,
++GX, audio, controller and DWC calls as API dependencies. Distinguish direct
++hardware access, arithmetic-semantics dependence and replaceable API calls.
++
++Each hit needs target_id, function, operation/API category, evidence location,
++confidence, possible false-positive explanation and proposed host interface.
++REL locations remain section-relative; a runtime address is unknown until
++actual section bases are established. A high-valued literal is not proof of
++MMIO or a memory-region assumption. Generic PowerPC decoders may misdecode
++paired-single instructions; use confirmed Gekko/Broadway decoding and report
++unsupported input explicitly. Strings/data/jump tables are not executable
++instructions. Empty output is not evidence of absence if decoding failed.
++
++The inventory scopes a later port; it does not change matching code, heap
++sizes, linker placement or compiler flags. Before replacing paired-single
++math, test rounding, quantization and exceptional values against a reference;
++scalar/vector expressions need not reproduce the console's arithmetic.
++
++## Small tool acceptance checks
++
++Use synthetic fixtures to distinguish relocation-field changes from changed
++registers/immediates/local branches, to retain ambiguous repeated matches,
++and to reject hardware-looking data or unresolved address claims. Check a few
++real known functions and hardware operations privately. Record coverage and
++unsupported cases. Failures must not be reported as zero findings or matches.
++
++Raw assembly, proprietary strings/data dumps, objects and derived instruction
++indexes stay in the project's private evidence directory, outside shareable
++source/skill packages. Generic code, schemas and synthetic fixtures may be
++shared after review. Inventory schemas and hashes are not a reason to upload
++the indexed game material to decomp.me or another service.
+--- C:\Users\balla\.claude\skills\wii-dol-rel-analyze\SKILL.md.before
++++ C:\Users\balla\.claude\skills\wii-dol-rel-analyze\SKILL.md
+@@ -37,6 +37,15 @@
+ 
+ Create a dependency graph only if it clarifies the actual module relationships. Produce a mapping table with module/section, file offset, size, analysis base, runtime base when known, and unresolved imports. Keep unknown values unknown. Feed correctly mapped assembly to reconstruction; a structural report alone is not decompilation.
+ 
++## Reusable analysis inventories
++
++For automated known-library suggestions or a platform-dependency map, read
++[local inventories](references/local-inventories.md). Start with verified
++function seeds and the active modules; preserve revision/address/relocation
++provenance, ambiguity and unsupported decoding. Keep raw indexes private.
++The reports support naming and port scoping, not automatic symbol mutation,
++compiler changes or a source-matching claim.
++
+ ## Brawl Rev 1 integration
+ 
+ For `M2AF/Brawl-Decompile`, inspect the current root README, `research/brawltool/README.md`, CLI implementation, and local project/handoff instructions. Target USA Rev 1 (`RSBE01_01`) only after input identity is confirmed. Resolve the separate adapted source checkout with explicit `--repo` before the command or `BRAWLTOOL_REPO`; do not replace it with upstream Rev 2. Run BrawlTool from `research/` using the configured Python environment. A public workbench clone omits its separate source checkout and some local tools. Do not treat saved logs as a fresh verification.
+--- C:\Users\balla\.codex\skills\wii-cpp-layout-recover\SKILL.md.before
++++ C:\Users\balla\.codex\skills\wii-cpp-layout-recover\SKILL.md
+@@ -25,6 +25,17 @@
+ 
+ Require evidence for base-subobject offsets and relationships; adjacent vptrs alone do not prove multiple inheritance. Separate embedded polymorphic members from bases. Cross-check constructor/destructor ordering and `this` adjustments. Report RTTI and dynamic type assertions as tentative when metadata is missing or ambiguous.
+ 
++## Use recognition as corroborating evidence
++
++Search actual relocation-backed data sections, including .data and .rodata,
++for vtables/RTTI instead of assuming a fixed section. SDK/NW4R symbols, debug
++strings and local fingerprints can suggest classes and callees; corroborate
++them with this adjustments, base lists, call slots and field accesses. Identical
++tiny methods do not uniquely identify a class. Keep behavior, original spelling
++and exact signature confidence separate; a return type is not encoded in every
++mangling. Emit proposed renames without silently applying them, and leave
++unproven module-local names and middleware identities unresolved.
++
+ ## Emit minimal usable declarations
+ 
+ Prefer adding verified members to existing project headers over duplicating a parallel class universe. Write the smallest declaration needed for the current function, using the project's naming and ABI conventions. Keep unknown fields and guessed semantic names clearly marked. Verify declarations with the actual target compiler and suitable size/offset checks supported by the project. Use `offsetof` only for types where the language and compiler support it; never assume a host compiler's layout validates a polymorphic target class.
+--- C:\Users\balla\.claude\skills\wii-cpp-layout-recover\SKILL.md.before
++++ C:\Users\balla\.claude\skills\wii-cpp-layout-recover\SKILL.md
+@@ -25,6 +25,17 @@
+ 
+ Require evidence for base-subobject offsets and relationships; adjacent vptrs alone do not prove multiple inheritance. Separate embedded polymorphic members from bases. Cross-check constructor/destructor ordering and `this` adjustments. Report RTTI and dynamic type assertions as tentative when metadata is missing or ambiguous.
+ 
++## Use recognition as corroborating evidence
++
++Search actual relocation-backed data sections, including .data and .rodata,
++for vtables/RTTI instead of assuming a fixed section. SDK/NW4R symbols, debug
++strings and local fingerprints can suggest classes and callees; corroborate
++them with this adjustments, base lists, call slots and field accesses. Identical
++tiny methods do not uniquely identify a class. Keep behavior, original spelling
++and exact signature confidence separate; a return type is not encoded in every
++mangling. Emit proposed renames without silently applying them, and leave
++unproven module-local names and middleware identities unresolved.
++
+ ## Emit minimal usable declarations
+ 
+ Prefer adding verified members to existing project headers over duplicating a parallel class universe. Write the smallest declaration needed for the current function, using the project's naming and ABI conventions. Keep unknown fields and guessed semantic names clearly marked. Verify declarations with the actual target compiler and suitable size/offset checks supported by the project. Use `offsetof` only for types where the language and compiler support it; never assume a host compiler's layout validates a polymorphic target class.
+--- C:\Users\balla\.codex\skills\wii-codewarrior-match\SKILL.md.before
++++ C:\Users\balla\.codex\skills\wii-codewarrior-match\SKILL.md
+@@ -21,6 +21,12 @@
+ 
+ The helper streams hashes and counts byte differences. It returns 0 for identical bytes, 1 for differences, 2 for errors. It does not understand relocations or object equivalence; different ELF metadata can produce differing hashes while a target code region matches. Use objdiff/project checks for the comparison appropriate to each build stage.
+ 
++Read each object's actual compiler command before importing a generic Wii
++flag recipe. Library/compiler overrides and REL small-data settings can differ
++from DOL settings. Recognition fingerprints and SDK similarities suggest
++implementations; verify the actual code/data/relocations through the existing
++matching gates. Exact bytes alone do not prove original source spelling.
++
+ ## Diagnose before editing
+ 
+ Compare the first meaningful instruction/data/relocation mismatch and its dependencies. Categorize tool/configuration problems, unresolved symbols, wrong function boundaries, ABI/signature issues, control-flow differences, register lifetime/stack differences, data layout/initializers, relocation/linkage, and instruction scheduling. Resolve wrong compiler flags or types before source permutation. Keep debug-format or container differences separate from gameplay output.
+@@ -32,6 +38,12 @@
+ Keep a log of hypothesis, minimal source change, compile command, comparison and side effects. Prefer changes supported by a mismatch explanation over blind mass rewrites. Inspect the workbench's `variants` implementation before using it; it edits the real source temporarily and restores it. Work on isolated copies when concurrent editing is possible. Bound any permutation search and preserve the best candidate plus verified evidence. Stop and re-evaluate if an instruction score improves while layout or semantics get worse.
+ 
+ Treat percentage/instruction-score improvements as diagnostics. Inspect relocations, relevant sections, BSS/layout and linkage before declaring a match. A module probe using other original units establishes a match for that source substitution in context, not decompilation of the entire module.
++
++When scoring one function, require that the requested target or paired
++candidate symbol was found. Missing functions, failed compiles or unsupported
++decoding must fail explicitly rather than score zero differences. Restore the
++original source bytes, including line endings, after temporary edits. Keep
++hardware-dependency inventory changes separate from changes to matching code.
+ 
+ ## Promote through the existing gates
+ 
+--- C:\Users\balla\.claude\skills\wii-codewarrior-match\SKILL.md.before
++++ C:\Users\balla\.claude\skills\wii-codewarrior-match\SKILL.md
+@@ -21,6 +21,12 @@
+ 
+ The helper streams hashes and counts byte differences. It returns 0 for identical bytes, 1 for differences, 2 for errors. It does not understand relocations or object equivalence; different ELF metadata can produce differing hashes while a target code region matches. Use objdiff/project checks for the comparison appropriate to each build stage.
+ 
++Read each object's actual compiler command before importing a generic Wii
++flag recipe. Library/compiler overrides and REL small-data settings can differ
++from DOL settings. Recognition fingerprints and SDK similarities suggest
++implementations; verify the actual code/data/relocations through the existing
++matching gates. Exact bytes alone do not prove original source spelling.
++
+ ## Diagnose before editing
+ 
+ Compare the first meaningful instruction/data/relocation mismatch and its dependencies. Categorize tool/configuration problems, unresolved symbols, wrong function boundaries, ABI/signature issues, control-flow differences, register lifetime/stack differences, data layout/initializers, relocation/linkage, and instruction scheduling. Resolve wrong compiler flags or types before source permutation. Keep debug-format or container differences separate from gameplay output.
+@@ -32,6 +38,12 @@
+ Keep a log of hypothesis, minimal source change, compile command, comparison and side effects. Prefer changes supported by a mismatch explanation over blind mass rewrites. Inspect the workbench's `variants` implementation before using it; it edits the real source temporarily and restores it. Work on isolated copies when concurrent editing is possible. Bound any permutation search and preserve the best candidate plus verified evidence. Stop and re-evaluate if an instruction score improves while layout or semantics get worse.
+ 
+ Treat percentage/instruction-score improvements as diagnostics. Inspect relocations, relevant sections, BSS/layout and linkage before declaring a match. A module probe using other original units establishes a match for that source substitution in context, not decompilation of the entire module.
++
++When scoring one function, require that the requested target or paired
++candidate symbol was found. Missing functions, failed compiles or unsupported
++decoding must fail explicitly rather than score zero differences. Restore the
++original source bytes, including line endings, after temporary edits. Keep
++hardware-dependency inventory changes separate from changes to matching code.
+ 
+ ## Promote through the existing gates
+ 

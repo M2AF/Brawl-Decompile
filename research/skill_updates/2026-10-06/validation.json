@@ -1,0 +1,109 @@
+{
+  "date": "2026-10-06",
+  "scope": "Installed skills, documentation links and dual-runtime parity only; no game build",
+  "success": true,
+  "skill_validation": [
+    {
+      "runtime": "codex",
+      "skill": "wii-decompile",
+      "exit_code": 0,
+      "output": "Skill is valid!"
+    },
+    {
+      "runtime": "codex",
+      "skill": "wii-dol-rel-analyze",
+      "exit_code": 0,
+      "output": "Skill is valid!"
+    },
+    {
+      "runtime": "codex",
+      "skill": "wii-cpp-layout-recover",
+      "exit_code": 0,
+      "output": "Skill is valid!"
+    },
+    {
+      "runtime": "codex",
+      "skill": "wii-codewarrior-match",
+      "exit_code": 0,
+      "output": "Skill is valid!"
+    },
+    {
+      "runtime": "claude",
+      "skill": "wii-decompile",
+      "exit_code": 0,
+      "output": "Skill is valid!"
+    },
+    {
+      "runtime": "claude",
+      "skill": "wii-dol-rel-analyze",
+      "exit_code": 0,
+      "output": "Skill is valid!"
+    },
+    {
+      "runtime": "claude",
+      "skill": "wii-cpp-layout-recover",
+      "exit_code": 0,
+      "output": "Skill is valid!"
+    },
+    {
+      "runtime": "claude",
+      "skill": "wii-codewarrior-match",
+      "exit_code": 0,
+      "output": "Skill is valid!"
+    }
+  ],
+  "folder_parity": [
+    {
+      "skill": "wii-decompile",
+      "equal": true,
+      "file_count": 7,
+      "sha256": {
+        "SKILL.md": "aebe656b7fe1d184ca675a2a059cd7a2407a3f513d432300135decce0437fa92",
+        "agents/openai.yaml": "a8ce05303760598cb00595c4cb5c2483c77b638316b72d53f8ed292d90bc357f",
+        "assets/icon.svg": "8936b24f674a1250d999e2c2b5901374fb4240426f32bd1ae340c352a90d617d",
+        "references/brawl.md": "77dc2db0eb96f2d9b00ae6f4b12930b043acac44fc5434c0f7c6e3d1a3196bd0",
+        "references/m2af-workbench.md": "48722925476872b0ab6e74380f3a58ca773dd2e032f39d20028bc1bfb3270ea2",
+        "references/toolchain.md": "77d280913438324ac2d6409a3fb7c0c7f1e38ef7fc11975687d75cdc0c917eef",
+        "scripts/triage.py": "f6e2211583483c85a7bd9c99ada758f120b24d37aabffef5acdf5a27979f7f7a"
+      }
+    },
+    {
+      "skill": "wii-dol-rel-analyze",
+      "equal": true,
+      "file_count": 6,
+      "sha256": {
+        "SKILL.md": "229612a3abe2362c41015d85d6daf226b2ff9cc40f586a218cf82a082ce353d3",
+        "agents/openai.yaml": "b7e98844bdbc4b339bfbb349eb0efac24a89e4cc4c86a066a07078ec90dd0265",
+        "assets/icon.svg": "8936b24f674a1250d999e2c2b5901374fb4240426f32bd1ae340c352a90d617d",
+        "references/address-workflow.md": "1ba0ed1f876832922e6a5b247ce385263dc31255e303a93aef194c6f1fcc7d37",
+        "references/local-inventories.md": "79e540d1c4ffaf0729981acebc11dc43414f2a82d7667ddccb7ba4a1405f8676",
+        "scripts/inspect_binary.py": "b0899ccc68027f4f329792d97d3b1e5bc5254ff92ce9af81ff94c666968f0ed8"
+      }
+    },
+    {
+      "skill": "wii-cpp-layout-recover",
+      "equal": true,
+      "file_count": 4,
+      "sha256": {
+        "SKILL.md": "cf6c4b94468bbcbe76d70e14793038df7ce959e4dc8306a0cfc0a6b29eda8845",
+        "agents/openai.yaml": "b35fe28c41f7092a87da89b6d7f16b6f13c583ac71a9bec635f5dc2514a26b96",
+        "assets/icon.svg": "8936b24f674a1250d999e2c2b5901374fb4240426f32bd1ae340c352a90d617d",
+        "references/layout-patterns.md": "9bd4ca6d02295bd66718da0942466d76922c2defcd4c1eee3d8e5e6a4a1fb864"
+      }
+    },
+    {
+      "skill": "wii-codewarrior-match",
+      "equal": true,
+      "file_count": 5,
+      "sha256": {
+        "SKILL.md": "c0b3a34a549e5d841a3a57f25e3c9d07f15c9b1641415affde7c78e9e07aea9b",
+        "agents/openai.yaml": "ab3e6114b88a9cd1325da23a2e9acede612a5e28cd7b1df961d592c11b84b388",
+        "assets/icon.svg": "8936b24f674a1250d999e2c2b5901374fb4240426f32bd1ae340c352a90d617d",
+        "references/mismatch-diagnosis.md": "535be79affdf395389bd04d77c08157945eda3c53ebb698318b42d3a11f8132b",
+        "scripts/binary_compare.py": "e061dff9cd9d3887620cc7c132180f484208de66edb79bbd258d72b6f2e61502"
+      }
+    }
+  ],
+  "changed_unique_markdown_files": 12,
+  "local_link_errors": []
+}

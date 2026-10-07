@@ -1,6 +1,8 @@
 # Brawl matching decompilation: implementation specification for Claude
 
-Prepared September 30, 2026 as the initial research handoff. The user subsequently authorized Codex to implement directly. For completed implementation and fresh build verification, read `CODEX_RESUME.md` and the repo's `docs/RSBE01_01.md`. The original phase descriptions below remain the architectural baseline.
+Prepared September 30, 2026 as the initial research handoff. The user subsequently authorized Codex to implement directly. The original phase descriptions below remain the architectural baseline; revision-1 support and the baseline harness are already implemented. Read [PROJECT_STATE.md](PROJECT_STATE.md), the live handoff board and the repo's `docs/RSBE01_01.md` for current implementation and dated verification.
+
+**Current supplement (October 6):** [STRATEGY_UPDATE_2026-10-06.md](STRATEGY_UPDATE_2026-10-06.md) specifies bounded local library recognition and hardware/API inventory tooling without changing the matching gates. [CLAUDE_NEXT_TASK.md](CLAUDE_NEXT_TASK.md) applies that strategy to one next Fox or Wolf TU. Planned analysis helpers are not existing CLI commands; no game build was rerun for this documentation update.
 
 ## Decision and scope
 

@@ -1,0 +1,50 @@
+[
+  {
+    "file": "C:\\Users\\balla\\.codex\\skills\\wii-decompile\\references\\m2af-workbench.md",
+    "sha256": "48722925476872b0ab6e74380f3a58ca773dd2e032f39d20028bc1bfb3270ea2"
+  },
+  {
+    "file": "C:\\Users\\balla\\.codex\\skills\\wii-decompile\\SKILL.md",
+    "sha256": "aebe656b7fe1d184ca675a2a059cd7a2407a3f513d432300135decce0437fa92"
+  },
+  {
+    "file": "C:\\Users\\balla\\.claude\\skills\\wii-decompile\\references\\m2af-workbench.md",
+    "sha256": "48722925476872b0ab6e74380f3a58ca773dd2e032f39d20028bc1bfb3270ea2"
+  },
+  {
+    "file": "C:\\Users\\balla\\.claude\\skills\\wii-decompile\\SKILL.md",
+    "sha256": "aebe656b7fe1d184ca675a2a059cd7a2407a3f513d432300135decce0437fa92"
+  },
+  {
+    "file": "C:\\Users\\balla\\.codex\\skills\\wii-dol-rel-analyze\\references\\local-inventories.md",
+    "sha256": "79e540d1c4ffaf0729981acebc11dc43414f2a82d7667ddccb7ba4a1405f8676"
+  },
+  {
+    "file": "C:\\Users\\balla\\.codex\\skills\\wii-dol-rel-analyze\\SKILL.md",
+    "sha256": "229612a3abe2362c41015d85d6daf226b2ff9cc40f586a218cf82a082ce353d3"
+  },
+  {
+    "file": "C:\\Users\\balla\\.claude\\skills\\wii-dol-rel-analyze\\references\\local-inventories.md",
+    "sha256": "79e540d1c4ffaf0729981acebc11dc43414f2a82d7667ddccb7ba4a1405f8676"
+  },
+  {
+    "file": "C:\\Users\\balla\\.claude\\skills\\wii-dol-rel-analyze\\SKILL.md",
+    "sha256": "229612a3abe2362c41015d85d6daf226b2ff9cc40f586a218cf82a082ce353d3"
+  },
+  {
+    "file": "C:\\Users\\balla\\.codex\\skills\\wii-cpp-layout-recover\\SKILL.md",
+    "sha256": "cf6c4b94468bbcbe76d70e14793038df7ce959e4dc8306a0cfc0a6b29eda8845"
+  },
+  {
+    "file": "C:\\Users\\balla\\.claude\\skills\\wii-cpp-layout-recover\\SKILL.md",
+    "sha256": "cf6c4b94468bbcbe76d70e14793038df7ce959e4dc8306a0cfc0a6b29eda8845"
+  },
+  {
+    "file": "C:\\Users\\balla\\.codex\\skills\\wii-codewarrior-match\\SKILL.md",
+    "sha256": "c0b3a34a549e5d841a3a57f25e3c9d07f15c9b1641415affde7c78e9e07aea9b"
+  },
+  {
+    "file": "C:\\Users\\balla\\.claude\\skills\\wii-codewarrior-match\\SKILL.md",
+    "sha256": "c0b3a34a549e5d841a3a57f25e3c9d07f15c9b1641415affde7c78e9e07aea9b"
+  }
+]

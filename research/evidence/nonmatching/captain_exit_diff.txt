@@ -1,0 +1,19 @@
+Checkout: C:\Users\balla\Documents\Brawl Decompile\brawl-codex12 (codex/captain)
+DIFF exitStatus__40ftCaptainStatusUniqProcessSpecialHiClingFP16soModuleAccesseri exitStatus__40ftCaptainStatusUniqProcessSpecialHiClingFP16soModuleAccesseri 12 15
+    --- target
+    +++ candidate
+    @@ -4,4 +4,6 @@
+     cmpwi   r5,59
+     beqlr
+    +b <addr>
+    +blr
+     lwz     r3,216(r4)
+     lwz     r3,60(r3)
+    @@ -11,2 +13,3 @@
+     mtctr   r12
+     bctr
+    +blr
+Candidate-only functions (often unreferenced weak inlines the linker strips): checkTransitionPrecede__19soStatusUniqProcessFP16soModuleAccesserPi, leaveStop__19soStatusUniqProcessFP16soModuleAccesserib, checkAttack__19soStatusUniqProcessFP16soModuleAccesserPvf, execFixCamera__19soStatusUniqProcessFP16soModuleAccesser, execFixPosCounter__19soStatusUniqProcessFP16soModuleAccesser, execMapCorrection__19soStatusUniqProcessFP16soModuleAccesser, execStop__19soStatusUniqProcessFP16soModuleAccesser, execStatus__19soStatusUniqProcessFP16soModuleAccesser, initStatus__19soStatusUniqProcessFP16soModuleAccesser, __dt__19soStatusUniqProcessFv, onChangeLr__19soStatusUniqProcessFP16soModuleAccesserff, checkDamage__19soStatusUniqProcessFP16soModuleAccesserPv, execFixPos__19soStatusUniqProcessFP16soModuleAccesser, exitStatus__19soStatusUniqProcessFP16soModuleAccesseri
+DIFF section .data: target 128 bytes, candidate 220 bytes
+SAME section .ctors: target 4 bytes, candidate 4 bytes
+Instruction diagnostics: 7/8. Section contents differ. Branches/relocations are normalized; BSS size is not covered. This is not byte-match acceptance. Final word is always the full-REL probe.

@@ -1,6 +1,6 @@
 # Future Brawl desktop/browser and expanded-content roadmap
 
-Updated September 30, 2026. This adds the user's long-term product direction to the matching-decompilation plan. Codex plans; Claude implements. No port, backend or multiplayer changes are authorized by this document alone beyond the implementation scope the user gives Claude.
+Plan updated October 6, 2026. This records the user's long-term product direction alongside the matching-decompilation work shared by Codex and Claude. The current bounded analysis strategy is [STRATEGY_UPDATE_2026-10-06.md](STRATEGY_UPDATE_2026-10-06.md). No port, backend or multiplayer changes are authorized by this document alone beyond the implementation scope the user gives the working agent.
 
 ## Intended product
 
@@ -102,8 +102,10 @@ Investigate data-driven behaviors and a bounded scripting interface for portable
 
 Port feasibility research can proceed alongside matching work; it should not derail that work into a premature backend/renderer rewrite. Before implementation of P2+, write a dependency-closure plan showing exactly what source is available and what remains unavailable.
 
+P1 now has a concrete first pass: inventory confirmed paired-single/psq arithmetic, GQR use, cache/barriers, MMIO, arena/heap assumptions and OS/GX/audio/input/DWC calls in main.dol and the active fighter modules. Record DOL addresses or REL module/section/offset, coverage, confidence and an eventual host-interface boundary. Keep suspicious constants unresolved and target dumps private. Library recognition may help identify callees, but does not establish a portable implementation or an original signature by itself. The strategy supplement specifies bounded scope and synthetic checks; these helpers remain planned until implemented and verified.
+
 ## Current handoff status
 
-The user relayed Claude's report that `cm_controller_menu_fixed.cpp` fully source-matches, is committed, and all 127 binaries pass. Claude also reported existing upstream matches for the utRelocate destructor, mtSinf and scheduler create. Those are reported results, not independently revalidated by Codex in this update.
+Main was inspected clean at e7def40 on October 6. Link's five accepted TUs are integrated; SlashEnd and MK FinalHitWait remain parked. The last recorded clean game build, independent verification and accepted Link full-REL probes passed on October 3. This plan update did not rerun those checks. See PROJECT_STATE and live HANDOFF for pickup rather than the historical initial queue.
 
-The current instruction remains: new small TUs first; save difficult register-allocation attempts; reassess one bounded permuter experiment after three further complete TU matches. The future port direction adds research priorities; it does not require Claude to restart the baseline or immediately build multiplayer infrastructure.
+The next assignment is [CLAUDE_NEXT_TASK.md](CLAUDE_NEXT_TASK.md): at most 90 minutes on local read-only recognition and hardware inventory helpers, then one small, clean Fox or Wolf status TU. Preserve bounded near-miss work and all matching gates. The port direction adds evidence priorities; it does not require restarting the baseline or immediately building multiplayer infrastructure.

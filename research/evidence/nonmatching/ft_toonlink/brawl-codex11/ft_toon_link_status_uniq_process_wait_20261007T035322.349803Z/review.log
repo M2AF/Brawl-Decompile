@@ -1,0 +1,22 @@
+{
+  "checkout": "C:\\Users\\balla\\Documents\\Brawl Decompile\\brawl-codex11",
+  "head": "e273100f3455482c3f7982d46761af3cda0838c3",
+  "branch": "codex/parallel",
+  "unit": "mo_fighter/ft_toonlink/ft_toon_link_status_uniq_process_wait"
+}
+SAME initStatus__31ftToonLinkStatusUniqProcessWaitFP16soModuleAccesser initStatus__31ftToonLinkStatusUniqProcessWaitFP16soModuleAccesser 1 1
+SAME execStatus__31ftToonLinkStatusUniqProcessWaitFP16soModuleAccesser execStatus__31ftToonLinkStatusUniqProcessWaitFP16soModuleAccesser 1 1
+SAME updateNodeScale__31ftToonLinkStatusUniqProcessWaitFP16soModuleAccesser updateNodeScale__31ftToonLinkStatusUniqProcessWaitFP16soModuleAccesser 33 33
+SAME execStop__31ftToonLinkStatusUniqProcessWaitFP16soModuleAccesser execStop__31ftToonLinkStatusUniqProcessWaitFP16soModuleAccesser 1 1
+SAME __dt__31ftToonLinkStatusUniqProcessWaitFv __dt__31ftToonLinkStatusUniqProcessWaitFv     16 16
+SAME __sinit_\ft_toon_link_status_uniq_process_wait_cpp __sinit_\ft_toon_link_status_uniq_process_wait_cpp 18 18
+SAME __ct__31ftToonLinkStatusUniqProcessWaitFv __ct__31ftToonLinkStatusUniqProcessWaitFv     4 4
+Candidate-only functions (often unreferenced weak inlines the linker strips): checkTransitionPrecede__19soStatusUniqProcessFP16soModuleAccesserPi, leaveStop__19soStatusUniqProcessFP16soModuleAccesserib, onChangeLr__19soStatusUniqProcessFP16soModuleAccesserff, checkAttack__19soStatusUniqProcessFP16soModuleAccesserPvf, checkDamage__19soStatusUniqProcessFP16soModuleAccesserPv, execFixCamera__19soStatusUniqProcessFP16soModuleAccesser, execFixPos__19soStatusUniqProcessFP16soModuleAccesser, execFixPosCounter__19soStatusUniqProcessFP16soModuleAccesser, execMapCorrection__19soStatusUniqProcessFP16soModuleAccesser, exitStatus__19soStatusUniqProcessFP16soModuleAccesseri, __dt__19soStatusUniqProcessFv, execStop__19soStatusUniqProcessFP16soModuleAccesser, execStatus__19soStatusUniqProcessFP16soModuleAccesser, initStatus__19soStatusUniqProcessFP16soModuleAccesser
+DIFF section .data: target 120 bytes, candidate 208 bytes
+SAME section .ctors: target 4 bytes, candidate 4 bytes
+Instruction diagnostics: 7/7. Section contents differ. Branches/relocations are normalized; BSS size is not covered. This is not byte-match acceptance. Final word is always the full-REL probe.
+$ C:\Users\balla\Documents\Brawl Decompile\.venv\Scripts\python.exe C:\Users\balla\Documents\Brawl Decompile\research\claude_tools\probe_source_rel.py ft_toonlink mo_fighter/ft_toonlink/ft_toon_link_status_uniq_process_wait
+Original: 190600 2db7d5a697422f38af09f1b9a565c5bd174229ef
+Source probe: 190600 2db7d5a697422f38af09f1b9a565c5bd174229ef
+Full REL byte match: True
+PASS: full-REL probe for ft_toonlink (mo_fighter/ft_toonlink/ft_toon_link_status_uniq_process_wait)

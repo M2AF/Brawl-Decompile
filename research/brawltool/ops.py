@@ -70,7 +70,8 @@ def status_page(r: Runner, open_it: bool = True) -> None:
         return
     r.run([PY, TOOLS / "mk_status_page.py"])
     if open_it:
-        webbrowser.open(STATUS_HTML.as_uri())
+        from .status_server import launch
+        launch()
 
 
 def metrics(r: Runner) -> None:
@@ -711,6 +712,9 @@ def _resolve_keep_both(path: Path) -> None:
 def integrate(r: Runner, branch: str, cleanup_after: bool = False) -> None:
     """Cherry-pick a Codex branch's commits not yet on main, then clean rebuild + probes + independent check."""
     require_main("integrate")
+    code, out = r.run([PY, HANDOFF, "--dir", RESEARCH, "leases", "--require-integration"], check=False, quiet=True)
+    if code:
+        raise ToolError("Integration requires an exclusive main integration lease and no active parallel leases.\n" + out[-800:])
     if git(r, "rev-parse", "--abbrev-ref", "HEAD") != BRANCH:
         raise ToolError(f"Main checkout is not on {BRANCH}.")
     if git(r, "status", "--porcelain", "--untracked-files=no"):
