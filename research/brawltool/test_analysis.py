@@ -127,7 +127,7 @@ class Hardware(unittest.TestCase):
         unused = fn("g", [insn(0, 0x3C80CC01, "lis r4, 0xcc01"), insn(4, 0x4E800020, "blr")])
         (u,) = A.hardware_inventory(parse(used), "RSBE01_01")
         (n,) = A.hardware_inventory(parse(unused), "RSBE01_01")
-        self.assertEqual((u["access"], n["access"]), ("direct", "unresolved"))
+        self.assertEqual((u["access"], n["access"]), ("candidate", "unresolved"))
 
     def test_rel_location_is_section_relative(self):
         (f,) = parse(fn("f", [insn(0x40, 0x4E800020, "blr")]), module="ft_test")

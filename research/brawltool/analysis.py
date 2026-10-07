@@ -17,7 +17,7 @@ from dataclasses import dataclass, field, asdict
 from pathlib import Path
 from typing import Iterable
 
-TOOL_VERSION = "analysis-2"
+TOOL_VERSION = "analysis-3"
 
 INSN_RE = re.compile(
     r"^/\* ([0-9A-F]{8}) ([0-9A-F]{8})  ((?:[0-9A-F]{2} ){4})\*/\t(\S+)\s*(.*)$"
@@ -165,7 +165,9 @@ STALE: dict = {}
 def load_module(repo: Path, version: str, module: str) -> list[Function]:
     """dtk leaves outputs of earlier split layouts in the asm directory, so one
     address can be decoded twice (old auto_* name and current unit name).
-    Keep the decode from the most recently written file and count the rest."""
+    Keep the decode from the most recently written file and count the rest.
+    Newest-wins is a freshness heuristic, not proof that the kept file
+    belongs to the current split configuration."""
     best: dict = {}
     stale = 0
     for f in module_asm_files(repo, version, module):
@@ -326,8 +328,8 @@ def hardware_inventory(funcs: list[Function], version: str) -> list[dict]:
             used = any(LOADSTORE.match(m2) and re.search(rf"\({reg}\)$", o2)
                        for m2, o2 in zip(fn.mnemonics[i + 1:i + 12], fn.operands[i + 1:i + 12]))
             if used:
-                rec(fn, "MMIO", "direct", f"base {mm.group(2)} used as load/store base", "medium",
-                    "data flow checked within 11 following instructions only")
+                rec(fn, "MMIO", "candidate", f"base {mm.group(2)} appears as a load/store base", "low",
+                    "heuristic: no register-lifetime, control-flow or effective-address check")
             else:
                 rec(fn, "MMIO", "unresolved", f"lis {mm.group(2)} without nearby load/store use", "low",
                     "possible constant, not proven hardware access")
